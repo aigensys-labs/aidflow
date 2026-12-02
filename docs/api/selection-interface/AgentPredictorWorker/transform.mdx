@@ -4,7 +4,7 @@ sidebarTitle: "transform"
 ---
 
 <div className="font-mono text-base my-3">
-  <strong>def AgentPredictorWorker.transform</strong>(self, data) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\selector\select\agent\champion_predictor.py#L615)
+  <strong>def AgentPredictorWorker.transform</strong>(self, data) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\selector\select\agent\champion_predictor.py#L602)
 </div>
 
 Applies the champion model to generate P(class=1) scores.
@@ -20,7 +20,7 @@ input to prevent silent failures in production.
 #### Parameters
 
 **`data`** : *`pDF`*
-<div style={{"paddingLeft": "1.25rem", "marginTop": "0.25rem", "marginBottom": "1rem"}}>ML-ready data (WOE-encoded for GLM, raw for GBM).<br />Must contain all columns in `self.cols.selected`.</div>
+<div style={{"paddingLeft": "1.25rem", "marginTop": "0.25rem", "marginBottom": "1rem"}}>ML-ready data (WOE-encoded for GLM, raw for GBM). Must contain all columns in `self.cols.selected`.</div>
 
 
 #### Returns

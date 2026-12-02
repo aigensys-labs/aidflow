@@ -1,0 +1,37 @@
+---
+title: "WoeEncoderResult"
+sidebarTitle: "WoeEncoderResult"
+description: "AID.data.interface.WoeEncoderResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class WoeEncoderResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\encode\woe_encoder.py#L457)
+</div>
+
+WOE encoder output — final feature representation.
+
+The final result of the WOE encoding stage. Contains the
+WOE-encoded features, full encoding maps, and feature
+lineage metadata for downstream GLM consumption.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | WOE-encoded features — one numeric WOE column per encoded feature. Each value represents the log-odds contribution of that feature's bin relative to the target distribution. |
+| `features` | `list` | WOE feature names (e.g., `['revenue__g_WOE']`). |
+| `selected` | `list` | Original feature names that passed the WOE gate (and received encoding). |
+| `dropped` | `list` | Features that were candidates but failed the Gini threshold (dropped after WOE transformation). |
+| `fe_map` | `dict` | Mapping of original feature name → [bin_name, woe_name]. The full naming lineage for each feature. |
+| `encoding` | `dict` | Per-feature encoding records (bin structure, WOE values, performance stats). Contains the full encoding definition for audit and transform. |
+
+<Note>
+**Final Representation**: This is the model-facing format.
+Each WOE value is a single number per observation, directly
+usable as a logistic regression input.
+
+**Interpretable**: Each WOE bin has a direct business
+meaning — positive = above-average event rate, negative =
+below-average. The magnitude reflects the strength of
+separation.
+</Note>

@@ -775,10 +775,10 @@ class Parameters:
         the model will learn to predict.
         
     input_data : str
-        Defines path and format of the input dataset. 
-        1. file: file name (if in data) or full path
-        2. spark: connection e.g. catalog.db.table_name
-        3. db: connection e.g. postgresql://user:pass@localhost:5432/mydb
+        Defines path and format of the input dataset.
+        * file: file name (if in data) or full path
+        * spark: connection e.g. catalog.db.table_name
+        * db: connection e.g. postgresql://user:pass@localhost:5432/mydb
 
         When local files are used:
         * Files in `data` folder can be loaded by their filename only, e.g. *test.csv*.
@@ -978,7 +978,8 @@ class Parameters:
     select_choice : int = 0
         Selection of the final production candidate: 
         * 0: Auto select the best one based on comparison scoring
-        * 1: Sparse Selector <br> 2: Dense Selector
+        * 1: Sparse Selector 
+        * 2: Dense Selector
         * 3: PLS Selector
         * 4: Tree Selector
     
@@ -1102,9 +1103,6 @@ class Parameters:
 
 
 # ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
-
-
-# ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
 # AIG FLOW PARAMS VALIDATION
 # ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
 class Setup(Parameters):
@@ -1222,6 +1220,3 @@ class Setup(Parameters):
         name = "OUTPUT"
         # ─────────────────────────────────────────────────────────────────────────────────────────
         verify.auto_check(PRM.OUTPUT, name)
-
-
-# ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬

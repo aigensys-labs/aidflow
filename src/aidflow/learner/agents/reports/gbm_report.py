@@ -30,6 +30,3 @@ class Agent4Dash(AgentDashBase):
 
     def __init__(self, fitter: Fitter, fit_link: DashLink, verbose: int | bool = True):
         super().__init__(fitter, fit_link, verbose)
-
-
-# ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬

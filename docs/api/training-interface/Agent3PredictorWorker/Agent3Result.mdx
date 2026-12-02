@@ -1,0 +1,25 @@
+---
+title: "Agent3Result"
+sidebarTitle: "Agent3Result"
+description: "AID.learner.interface.Agent3Result"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class Agent3Result</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\learner\agents\agent3_predictor.py#L327)
+</div>
+
+Agent 3 output — the trained model prediction contract.
+
+The final result of the PLS-optimized GLM training. Contains
+the probability predictions along with full feature lineage
+metadata for audit and downstream consumption.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | Prediction data — a single-column DataFrame of P(class=1) probabilities, indexed identically to the input data. |
+| `features` | `list` | Output column name(s) for the prediction (e.g., `['score']`). |
+| `selected` | `list` | WOE features that survived PLS component analysis and shadow pruning. |
+| `dropped` | `list` | Features that were candidates but removed (low contribution to predictive components or below the shadow baseline). |
+| `raw_features` | `list` | Original (raw input) feature names for the selected features — the business-facing identifiers. |

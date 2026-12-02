@@ -1,0 +1,33 @@
+---
+title: "WoeStabilizerInput"
+sidebarTitle: "WoeStabilizerInput"
+description: "AID.data.interface.WoeStabilizerInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class WoeStabilizerInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\encode\woe_stabilizer.py#L546)
+</div>
+
+WOE Stabilizer fit input specification.
+
+Defines the training and test data required to execute the
+temporal stability screening on WOE features.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `train_set` | `pDF` | Training data. Must contain the target column, the time variable, and WOE-encoded features (or original features for internal WOE encoding). |
+| `test_set` | `pDF` | Out-of-time test data. Same structure as `train_set`. Used for OOS stability verification. |
+| `woe_features` | `list \| None` | *Default: `None`*<br />WOE features to test. If None, all WOE-suffixed columns in the data are used. |
+
+<Note>
+**WOE-Encoded Required**: The stability test operates on
+WOE-encoded features. If the input data is not yet WOE-
+transformed, the model internally encodes it using the
+trained WOE Encoder from the previous stage.
+
+**Time Variable Required**: The data must contain the
+specified time variable column (e.g., `'AIG_YY_MM'`) to
+group observations into time units for the consistency test.
+</Note>

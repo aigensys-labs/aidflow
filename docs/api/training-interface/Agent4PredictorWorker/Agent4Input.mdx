@@ -1,0 +1,28 @@
+---
+title: "Agent4Input"
+sidebarTitle: "Agent4Input"
+description: "AID.learner.interface.Agent4Input"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class Agent4Input</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\learner\agents\agent4_predictor.py#L318)
+</div>
+
+Agent 4 fit input specification.
+
+Defines the training data and feature sets (numerical +
+categorical) required to execute the GBM training pipeline.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `train_set` | `pDF` | Training data. Must contain the target column, numerical features, and optionally categorical features. |
+| `num_features` | `list \| None` | *Default: `None`*<br />Numerical features to consider for selection. If None, all non-target columns are treated as numerical. |
+| `cat_features` | `list \| None` | *Default: `None`*<br />Categorical features (natively handled by the GBM, no encoding required). If None, no categorical features are used. |
+
+<Note>
+**Feature Resolution**: If `num_features` is None, all
+non-target, non-categorical columns are used. If both are
+None, all non-target columns are treated as numerical.
+</Note>

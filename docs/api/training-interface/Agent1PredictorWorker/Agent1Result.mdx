@@ -1,0 +1,25 @@
+---
+title: "Agent1Result"
+sidebarTitle: "Agent1Result"
+description: "AID.learner.interface.Agent1Result"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class Agent1Result</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\learner\agents\agent1_predictor.py#L328)
+</div>
+
+Agent 1 output — the trained model prediction contract.
+
+The final result of the sparse GLM training. Contains the
+probability predictions along with full feature lineage
+metadata for audit and downstream consumption.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | Prediction data — a single-column DataFrame of P(class=1) probabilities, indexed identically to the input data. |
+| `features` | `list` | Output column name(s) for the prediction (e.g., `['score']`). |
+| `selected` | `list` | WOE features that survived the two-stage selection (regularization + shadow pruning). |
+| `dropped` | `list` | Features that were candidates but removed during selection. The implicit reason is the stage at which they were dropped (Stage 1: not significant; Stage 2: not above shadow baseline). |
+| `raw_features` | `list` | Original (raw input) feature names for the selected features — the business-facing identifiers. |

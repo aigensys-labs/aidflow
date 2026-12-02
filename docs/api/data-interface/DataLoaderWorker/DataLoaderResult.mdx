@@ -1,0 +1,42 @@
+---
+title: "DataLoaderResult"
+sidebarTitle: "DataLoaderResult"
+description: "AID.data.interface.DataLoaderResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class DataLoaderResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\load\data_loader.py#L358)
+</div>
+
+DataLoader output — the canonical pipeline dataset.
+
+The final result of the ingestion and standardization
+stage. Contains the train/test split and variable type
+classification that all downstream stages consume.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `input_data` | `pDF` | The full imported dataset (before split). Contains all columns as ingested, with the target at position 0 and the standard time variable in place. |
+| `train_data` | `pDF` | Training segment (in-sample). All downstream agents train on this data. |
+| `test_data` | `pDF` | Test segment (OOT / out-of-time). Used for evaluation and comparison — never used for training. |
+| `dtypes` | `pSe` | Variable type classification per column (e.g., 'numeric', 'categorical', 'flow', 'target'). Consumed by the feature encoding and quality screening stages. |
+
+<Note>
+**Train/Test Split**: The split is time-based (not
+random) — the most recent observations form the TEST
+segment. This mirrors production conditions where the
+model is deployed and evaluated on future data.
+**Variable Types**: The `dtypes` series drives all
+downstream decisions:
+
+<table style={{"border": "none", "borderCollapse": "collapse", "background": "transparent", "margin": 0}}>
+  <tbody>
+  <tr style={{"border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><td style={{"paddingRight": "16px", "fontWeight": "500", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><code>Target</code></td><td style={{"paddingRight": "12px", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>→</td><td style={{"verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>the prediction objective.</td></tr>
+  <tr style={{"border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><td style={{"paddingRight": "16px", "fontWeight": "500", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><code>Flow</code></td><td style={{"paddingRight": "12px", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>→</td><td style={{"verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>preserved for joins, never modeled.</td></tr>
+  <tr style={{"border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><td style={{"paddingRight": "16px", "fontWeight": "500", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><code>Numeric</code></td><td style={{"paddingRight": "12px", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>→</td><td style={{"verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>GLM with WOE encoding | GBM passthrough.</td></tr>
+  <tr style={{"border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><td style={{"paddingRight": "16px", "fontWeight": "500", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><code>Categorical</code></td><td style={{"paddingRight": "12px", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>→</td><td style={{"verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>GLM with WOE encoding | GBM passthrough.</td></tr>
+  </tbody>
+</table>
+</Note>

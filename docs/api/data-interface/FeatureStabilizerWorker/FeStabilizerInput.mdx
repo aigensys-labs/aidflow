@@ -1,0 +1,23 @@
+---
+title: "FeStabilizerInput"
+sidebarTitle: "FeStabilizerInput"
+description: "AID.data.interface.FeStabilizerInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class FeStabilizerInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\screen\fe_stabilizer.py#L428)
+</div>
+
+FeatureStabilizer fit input specification.
+
+Defines the datasets and feature lists required to execute
+the temporal stationarity screening.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `train_set` | `pDF` | Training data (in-sample). The primary dataset on which stationarity is assessed. |
+| `test_set` | `pDF \| None` | *Default: `None`*<br />Test data (OOT). Used to verify stationarity on the out-of-time segment. If None, only train is assessed. |
+| `num_features` | `list \| None` | *Default: `None`*<br />Numerical features to screen. If None, all numeric features from the upstream cleaner are used. |
+| `cat_features` | `list \| None` | *Default: `None`*<br />Categorical features to screen. If None, all categorical features from the upstream cleaner are used. |

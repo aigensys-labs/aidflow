@@ -1,0 +1,25 @@
+---
+title: "Agent4Result"
+sidebarTitle: "Agent4Result"
+description: "AID.learner.interface.Agent4Result"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class Agent4Result</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\learner\agents\agent4_predictor.py#L349)
+</div>
+
+Agent 4 output — the trained GBM prediction contract.
+
+The final result of the GBM training. Contains the probability
+predictions along with full feature lineage metadata for
+audit and downstream consumption.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | Prediction data — a single-column DataFrame of P(class=1) probabilities, indexed identically to the input data. |
+| `features` | `list` | Output column name(s) for the prediction (e.g., `['score']`). |
+| `selected` | `list` | Features that survived tree-based selection and shadow pruning (both numerical and categorical). |
+| `dropped` | `list` | Features that were candidates but removed during selection. |
+| `raw_features` | `list` | Original feature names for the selected features. Equal to selected (API compatibility with GLM agents). |

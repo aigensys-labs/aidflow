@@ -120,6 +120,8 @@
                 "group": "DataLoaderWorker",
                 "pages": [
                   "api/data-interface/DataLoaderWorker/index",
+                  "api/data-interface/DataLoaderWorker/DataLoaderInput",
+                  "api/data-interface/DataLoaderWorker/DataLoaderResult",
                   "api/data-interface/DataLoaderWorker/fit",
                   "api/data-interface/DataLoaderWorker/transform"
                 ]
@@ -128,6 +130,8 @@
                 "group": "FeatureCleanerWorker",
                 "pages": [
                   "api/data-interface/FeatureCleanerWorker/index",
+                  "api/data-interface/FeatureCleanerWorker/FeCleanerInput",
+                  "api/data-interface/FeatureCleanerWorker/FeCleanerResult",
                   "api/data-interface/FeatureCleanerWorker/fit",
                   "api/data-interface/FeatureCleanerWorker/transform",
                   "api/data-interface/FeatureCleanerWorker/transform_dual"
@@ -137,6 +141,8 @@
                 "group": "FeatureStabilizerWorker",
                 "pages": [
                   "api/data-interface/FeatureStabilizerWorker/index",
+                  "api/data-interface/FeatureStabilizerWorker/FeStabilizerInput",
+                  "api/data-interface/FeatureStabilizerWorker/FeStabilizerResult",
                   "api/data-interface/FeatureStabilizerWorker/fit",
                   "api/data-interface/FeatureStabilizerWorker/transform",
                   "api/data-interface/FeatureStabilizerWorker/update"
@@ -146,6 +152,8 @@
                 "group": "ObservationStabilizerWorker",
                 "pages": [
                   "api/data-interface/ObservationStabilizerWorker/index",
+                  "api/data-interface/ObservationStabilizerWorker/ObsStabilizerInput",
+                  "api/data-interface/ObservationStabilizerWorker/ObsStabilizerResult",
                   "api/data-interface/ObservationStabilizerWorker/fit",
                   "api/data-interface/ObservationStabilizerWorker/transform",
                   "api/data-interface/ObservationStabilizerWorker/update"
@@ -160,6 +168,8 @@
                 "group": "NumEncoderWorker",
                 "pages": [
                   "api/encoding-interface/NumEncoderWorker/index",
+                  "api/encoding-interface/NumEncoderWorker/NumEncoderInput",
+                  "api/encoding-interface/NumEncoderWorker/NumEncoderResult",
                   "api/encoding-interface/NumEncoderWorker/fit",
                   "api/encoding-interface/NumEncoderWorker/transform"
                 ]
@@ -168,6 +178,8 @@
                 "group": "CatEncoderWorker",
                 "pages": [
                   "api/encoding-interface/CatEncoderWorker/index",
+                  "api/encoding-interface/CatEncoderWorker/CatEncoderInput",
+                  "api/encoding-interface/CatEncoderWorker/CatEncoderResult",
                   "api/encoding-interface/CatEncoderWorker/fit",
                   "api/encoding-interface/CatEncoderWorker/transform"
                 ]
@@ -176,6 +188,8 @@
                 "group": "IxnEncoderWorker",
                 "pages": [
                   "api/encoding-interface/IxnEncoderWorker/index",
+                  "api/encoding-interface/IxnEncoderWorker/IxnEncoderInput",
+                  "api/encoding-interface/IxnEncoderWorker/IxnEncoderResult",
                   "api/encoding-interface/IxnEncoderWorker/fit",
                   "api/encoding-interface/IxnEncoderWorker/transform"
                 ]
@@ -184,6 +198,8 @@
                 "group": "WoeEncoderWorker",
                 "pages": [
                   "api/encoding-interface/WoeEncoderWorker/index",
+                  "api/encoding-interface/WoeEncoderWorker/WoeEncoderInput",
+                  "api/encoding-interface/WoeEncoderWorker/WoeEncoderResult",
                   "api/encoding-interface/WoeEncoderWorker/fit",
                   "api/encoding-interface/WoeEncoderWorker/transform"
                 ]
@@ -192,6 +208,8 @@
                 "group": "WoeStabilizerWorker",
                 "pages": [
                   "api/encoding-interface/WoeStabilizerWorker/index",
+                  "api/encoding-interface/WoeStabilizerWorker/WoeStabilizerInput",
+                  "api/encoding-interface/WoeStabilizerWorker/WoeStabilizerResult",
                   "api/encoding-interface/WoeStabilizerWorker/fit",
                   "api/encoding-interface/WoeStabilizerWorker/transform",
                   "api/encoding-interface/WoeStabilizerWorker/update"
@@ -201,6 +219,8 @@
                 "group": "DataEncoderWorker",
                 "pages": [
                   "api/encoding-interface/DataEncoderWorker/index",
+                  "api/encoding-interface/DataEncoderWorker/DataEncoderInput",
+                  "api/encoding-interface/DataEncoderWorker/DataEncoderResult",
                   "api/encoding-interface/DataEncoderWorker/fit",
                   "api/encoding-interface/DataEncoderWorker/transform"
                 ]
@@ -214,6 +234,8 @@
                 "group": "Agent1PredictorWorker",
                 "pages": [
                   "api/training-interface/Agent1PredictorWorker/index",
+                  "api/training-interface/Agent1PredictorWorker/Agent1Input",
+                  "api/training-interface/Agent1PredictorWorker/Agent1Result",
                   "api/training-interface/Agent1PredictorWorker/fit",
                   "api/training-interface/Agent1PredictorWorker/transform"
                 ]
@@ -222,6 +244,8 @@
                 "group": "Agent2PredictorWorker",
                 "pages": [
                   "api/training-interface/Agent2PredictorWorker/index",
+                  "api/training-interface/Agent2PredictorWorker/Agent2Input",
+                  "api/training-interface/Agent2PredictorWorker/Agent2Result",
                   "api/training-interface/Agent2PredictorWorker/fit",
                   "api/training-interface/Agent2PredictorWorker/transform"
                 ]
@@ -230,6 +254,8 @@
                 "group": "Agent3PredictorWorker",
                 "pages": [
                   "api/training-interface/Agent3PredictorWorker/index",
+                  "api/training-interface/Agent3PredictorWorker/Agent3Input",
+                  "api/training-interface/Agent3PredictorWorker/Agent3Result",
                   "api/training-interface/Agent3PredictorWorker/fit",
                   "api/training-interface/Agent3PredictorWorker/transform"
                 ]
@@ -238,6 +264,8 @@
                 "group": "Agent4PredictorWorker",
                 "pages": [
                   "api/training-interface/Agent4PredictorWorker/index",
+                  "api/training-interface/Agent4PredictorWorker/Agent4Input",
+                  "api/training-interface/Agent4PredictorWorker/Agent4Result",
                   "api/training-interface/Agent4PredictorWorker/fit",
                   "api/training-interface/Agent4PredictorWorker/transform"
                 ]
@@ -251,6 +279,8 @@
                 "group": "AgentsPredictorWorker",
                 "pages": [
                   "api/selection-interface/AgentsPredictorWorker/index",
+                  "api/selection-interface/AgentsPredictorWorker/AgentsPredictorInput",
+                  "api/selection-interface/AgentsPredictorWorker/AgentsPredictorResult",
                   "api/selection-interface/AgentsPredictorWorker/fit",
                   "api/selection-interface/AgentsPredictorWorker/transform"
                 ]
@@ -259,6 +289,8 @@
                 "group": "AgentsComparatorWorker",
                 "pages": [
                   "api/selection-interface/AgentsComparatorWorker/index",
+                  "api/selection-interface/AgentsComparatorWorker/AgentsComparatorInput",
+                  "api/selection-interface/AgentsComparatorWorker/AgentsComparatorResult",
                   "api/selection-interface/AgentsComparatorWorker/fit",
                   "api/selection-interface/AgentsComparatorWorker/transform"
                 ]
@@ -267,6 +299,8 @@
                 "group": "AgentsTransitionWorker",
                 "pages": [
                   "api/selection-interface/AgentsTransitionWorker/index",
+                  "api/selection-interface/AgentsTransitionWorker/AgentsTransitionInput",
+                  "api/selection-interface/AgentsTransitionWorker/AgentsTransitionResult",
                   "api/selection-interface/AgentsTransitionWorker/fit",
                   "api/selection-interface/AgentsTransitionWorker/transform"
                 ]
@@ -275,6 +309,8 @@
                 "group": "AgentSelectorWorker",
                 "pages": [
                   "api/selection-interface/AgentSelectorWorker/index",
+                  "api/selection-interface/AgentSelectorWorker/AgentSelectorInput",
+                  "api/selection-interface/AgentSelectorWorker/AgentSelectorResult",
                   "api/selection-interface/AgentSelectorWorker/fit",
                   "api/selection-interface/AgentSelectorWorker/transform"
                 ]
@@ -283,6 +319,8 @@
                 "group": "AgentPredictorWorker",
                 "pages": [
                   "api/selection-interface/AgentPredictorWorker/index",
+                  "api/selection-interface/AgentPredictorWorker/AgentPredictorInput",
+                  "api/selection-interface/AgentPredictorWorker/AgentPredictorResult",
                   "api/selection-interface/AgentPredictorWorker/fit",
                   "api/selection-interface/AgentPredictorWorker/preprocess",
                   "api/selection-interface/AgentPredictorWorker/score",

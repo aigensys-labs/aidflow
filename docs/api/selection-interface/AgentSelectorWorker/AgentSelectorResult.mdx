@@ -1,0 +1,43 @@
+---
+title: "AgentSelectorResult"
+sidebarTitle: "AgentSelectorResult"
+description: "AID.selector.interface.AgentSelectorResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class AgentSelectorResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\selector\select\agent_selector.py#L384)
+</div>
+
+Agent selector output — the complete deployment decision package.
+
+The final result of the selection pipeline. Contains the
+deployable champion predictor along with the full audit
+trail supporting the selection decision.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `agent_predictor` | `AgentPredictor` | The fitted champion agent predictor — a self-contained, deployable prediction interface. Use `.transform(data)` for production scoring, `.preprocess(data)` for raw data scoring. |
+| `performance` | `dict[int, pDF]` | Per-agent performance comparison tables. Each table shows Gini/IV/KS for the Training Agent vs. the Champion Agent (impact of feature selection). |
+| `shap` | `dict[int, pDF]` | Per-agent SHAP drift analysis tables. Each table shows train vs. test mean SHAP per feature, with significance flags (Welch's t-test). Highlights features whose behavior changed between train and test. |
+
+<Note>
+**Decision Support**: The `performance` and `shap`
+dictionaries provide the evidence for the deployment
+decision:
+
+- `Performance drift` (Test - Valid): Is the champion
+  performing consistently? Large negative drift suggests
+  overfitting or distribution shift.
+
+- `SHAP significance` Which features are behaving
+  differently on test data? Features with significant
+  drift are candidates for removal in the next curation
+  round.
+
+**Champion vs. Training**: The `performance` dict
+compares the original training agent (all features) against
+the champion (possibly a subset). The difference quantifies
+the cost/benefit of the user's feature curation decision.
+</Note>

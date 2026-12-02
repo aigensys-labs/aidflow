@@ -1,0 +1,38 @@
+---
+title: "IxnEncoderInput"
+sidebarTitle: "IxnEncoderInput"
+description: "AID.data.interface.IxnEncoderInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class IxnEncoderInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\encode\ixn_encoder.py#L334)
+</div>
+
+Interaction encoder fit input specification.
+
+Defines the training data, feature lists, and optional
+subset selection required to execute the interaction
+mining pipeline.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `train_set` | `pDF` | Training data. Must contain the target column and the features to search for interactions. This is the primary dataset on which the GB model is trained and rules are mined. |
+| `num_features` | `list \| None` | *Default: `None`*<br />Numerical features to include in the interaction search. If None, all non-target columns are used. |
+| `cat_features` | `list \| None` | *Default: `None`*<br />Categorical features to include in the interaction search. If None, none are used. |
+| `ixn_subset` | `list \| None` | *Default: `None`*<br />Specific interaction names to produce in `transform`. If None, all mined interactions are produced. |
+
+<Note>
+**Target Required**: Interactions are mined against the
+target. The target column must be present in `train_set`.
+
+**Feature Resolution**: If both `num_features` and
+`cat_features` are None, all non-target columns are used
+as numerical features (the typical flow — the standardizer
+stage resolves the feature type split).
+
+**Minimum Features**: At least 3 columns (including target)
+are required for interaction mining. Fewer than this
+produces no meaningful interactions.
+</Note>

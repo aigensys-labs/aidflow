@@ -1,0 +1,45 @@
+---
+title: "AgentsComparatorResult"
+sidebarTitle: "AgentsComparatorResult"
+description: "AID.selector.interface.AgentsComparatorResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class AgentsComparatorResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\selector\compare\agents_comparator.py#L319)
+</div>
+
+Comparator output — the model selection decision package.
+
+The final result of the multi-agent comparison. Contains the
+standardized scoring tables, raw metric values, lift tables,
+and calibration assessments needed to make an informed
+deployment decision.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `overview` | `pDF` | Raw (unstandardized) metric values per agent with direction indicators (Max/Min). This is the "why" view — it shows the actual numbers behind each score. |
+| `scoring` | `pDF` | Standardized scores (best agent = 1.0 per metric) with weights and the total weighted composite score. The row with the highest total is the recommended agent. This is the "decision" view. |
+| `lift` | `dict` | Per-agent lift tables. Each table shows the probability bins with observed rates, counts, weights, and lift values. Useful for visualizing separation quality across the full probability range. |
+| `calibration` | `dict` | Per-agent calibration assessment. Each table shows predicted vs. observed rates per bin with significance flags. Identifies agents that systematically under- or over-estimate probability. |
+
+<Note>
+**Reading the Scoring Table**:
+- Each column is an agent.
+- Each row is a metric (Gini, IV, KS, Calibration, Feature
+  Exposure, Max Impact, Audited, Overestimated).
+- Values are standardized: 1.0 = best agent on that metric,
+  0.0 = worst.
+- The bottom row (`TOTAL_WEIGHTED_SCORE`) is the final
+  ranking criterion.
+
+**Reading the Overview Table**:
+- Same structure as scoring, but with raw values.
+- The `Direction` column shows whether higher (Max) or
+  lower (Min) is better for that metric.
+- Use this to understand *why* an agent scored where it did.
+
+**Ranking Access**: The ranked agent list (best first) is
+available via `.stats.ordered` (full `ComparatorStats`).
+</Note>

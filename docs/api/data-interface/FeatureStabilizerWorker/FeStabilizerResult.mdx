@@ -1,0 +1,41 @@
+---
+title: "FeStabilizerResult"
+sidebarTitle: "FeStabilizerResult"
+description: "AID.data.interface.FeStabilizerResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class FeStabilizerResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\screen\fe_stabilizer.py#L456)
+</div>
+
+FeatureStabilizer output — the stationarity-verified feature set.
+
+The final result of the temporal stability screening stage.
+Contains the stationarity-filtered data and the complete
+feature partition that drives all downstream modelling.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | Stationarity-verified data. Features classified as UNSTABLE or UNASSESSABLE are removed. The result is in canonical order (flow vars first, then stable numeric, then stable categorical). |
+| `features` | `list` | All surviving features (flow vars + stable numeric + stable categorical), in canonical pipeline order. |
+| `num_features` | `list` | Stable numerical features. |
+| `cat_features` | `list` | Stable categorical features. |
+| `dropped` | `list` | Features removed due to temporal instability (UNSTABLE or UNASSESSABLE). Each entry includes the ADF p-value and the reason for exclusion. |
+
+<Note>
+**Conservative Exclusion**: A feature is excluded if it is
+UNSTABLE or UNASSESSABLE in on the train segment. Test part
+serves the context for the user decision.
+
+**User Override**: All auto-decisions are reversible. The
+user can adjust the significance threshold interactively
+(via `update`) or manually opt features back in through
+the UI panel.
+
+**Categorical Proxy**: Categorical features are screened
+using a continuous proxy (dominant-category temporal share).
+A stable proxy implies the categorical distribution is
+not drifting over time.
+</Note>

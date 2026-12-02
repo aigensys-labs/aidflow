@@ -1,0 +1,38 @@
+---
+title: "AgentsPredictorResult"
+sidebarTitle: "AgentsPredictorResult"
+description: "AID.selector.interface.AgentsPredictorResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class AgentsPredictorResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\selector\predict\agents_predictor.py#L292)
+</div>
+
+Predictor output — synchronized predictions per agent.
+
+The result contains one probability DataFrame per agent,
+all indexed identically to the input data. This
+synchronization enables direct side-by-side comparison in
+downstream stages (Comparator, Transition).
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `agent1` | `pDF \| None` | Agent 1 probability predictions (P(class=1)). |
+| `agent2` | `pDF \| None` | Agent 2 probability predictions (P(class=1)). |
+| `agent3` | `pDF \| None` | Agent 3 probability predictions (P(class=1)). |
+| `agent4` | `pDF \| None` | Agent 4 probability predictions (P(class=1)). |
+
+<Note>
+**Synchronized Index**: All agent DataFrames share the same
+index as the input data. Row `i` in every agent's output
+corresponds to the same observation.
+
+**None Handling**: If an agent was not trained or not
+requested, its field will be `None`.
+
+**Downstream Consumption**: These predictions feed directly
+into the Comparator (scoring), Transition (cross-agent
+analysis), and Selector (champion evaluation) stages.
+</Note>

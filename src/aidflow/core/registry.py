@@ -1391,6 +1391,3 @@ class _Verify:
             f"{_v} {MODEL} ► '{name}' has not been registred as fit function, please define new fit option prior calling it."
             + f"\nAvailable fit options under {MODEL}:\n{ModelRegistry[MODEL].keys()}"
         )
-
-
-# ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬

@@ -1,0 +1,37 @@
+---
+title: "AgentPredictorResult"
+sidebarTitle: "AgentPredictorResult"
+description: "AID.selector.interface.AgentPredictorResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class AgentPredictorResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\selector\select\agent\champion_predictor.py#L360)
+</div>
+
+Production inference output — standardized prediction contract.
+
+The final output of `transform`. Contains the probability
+predictions along with full feature lineage metadata,
+ensuring every production score is traceable and auditable.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | Prediction data — a single-column DataFrame of P(class=1) probabilities, indexed identically to the input data. |
+| `features` | `list` | Output column name(s) (e.g., `['score']`). |
+| `selected` | `list` | WOE features actually used by the model. |
+| `dropped` | `list` | Features that were in the training agent but removed by the user's curation decision. |
+| `raw_features` | `list` | Original (pre-WOE) feature names — the business-facing identifiers. Use this for reporting and documentation. |
+
+<Note>
+**Auditability**: The `selected` + `dropped` +
+`raw_features` triple provides a complete lineage:
+
+- `selected`: What the model sees (WOE names).
+- `dropped`: What was intentionally removed.
+- `raw_features`: What the business calls them.
+
+Together, they answer: "Why does this model use these
+features, and what did we decide to exclude?"
+</Note>

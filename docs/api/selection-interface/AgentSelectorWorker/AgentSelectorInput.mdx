@@ -1,0 +1,33 @@
+---
+title: "AgentSelectorInput"
+sidebarTitle: "AgentSelectorInput"
+description: "AID.selector.interface.AgentSelectorInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class AgentSelectorInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\selector\select\agent_selector.py#L316)
+</div>
+
+Agent selector fit input specification.
+
+Defines the data and champion predictor required to execute
+the selection pipeline.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | OOT/test data for evaluation and diagnostics. Must contain the target column and all agent features. This is the primary evidence set — the selector evaluates all agents on this data to support the deployment decision. |
+| `predictor` | `WorkerBase \| AgentPredictor` | The champion agent predictor (or its worker wrapper). This is the agent that will be fitted as the production model. In the standard AIDflow flow, this is resolved from the UI panel selection. |
+
+<Note>
+**Data vs. Train**: The `data` field is the OOT/test set
+used for diagnostics. The training data (for SHAP drift and
+champion fitting) is resolved separately from the pipeline
+dependencies (`DEP5`: data encoder).
+
+**Predictor Resolution**: In the UI flow, the user selects
+the champion agent via the parameter panel. The `predictor`
+field carries that selection. In a programmatic flow, the
+user can pass a pre-fitted `AgentPredictor` directly.
+</Note>

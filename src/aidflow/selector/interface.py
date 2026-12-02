@@ -985,6 +985,3 @@ class SelectionPhase(WorkerPhaseBase):
             Triggers the visualization/logging of the Champion Agent report.
         """
         AgentPredictorDashWaiter(self.ctx.setup).show(verbose)
-
-
-# ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬

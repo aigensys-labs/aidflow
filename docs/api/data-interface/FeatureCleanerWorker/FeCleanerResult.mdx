@@ -1,0 +1,43 @@
+---
+title: "FeCleanerResult"
+sidebarTitle: "FeCleanerResult"
+description: "AID.data.interface.FeCleanerResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class FeCleanerResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\screen\fe_cleaner.py#L328)
+</div>
+
+FeatureCleaner output — the clean, well-typed feature set.
+
+The final result of the data quality screening stage.
+Contains the cleaned data and the complete feature
+classification that drives all downstream encoding and
+modelling.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | Cleaned training data. Features that failed quality gates are removed, types are enforced, and the result is sorted in canonical order (target first, then numeric, then categorical). |
+| `dtypes` | `pSe` | Final dtype per feature (post-repair), indexed by feature name. This is the authoritative type mapping enforced on all downstream inference data. |
+| `dropped` | `list` | Features removed during screening, with reason (e.g., 'Missing &gt; 70%', 'Only 1 Value over 90%', 'Correlation over 90%'). |
+| `features` | `list` | All surviving features (flow vars + numeric + categorical), in canonical pipeline order. |
+| `num_features` | `list` | Features classified as numeric. These are passed directly to tree-based models and WOE-encoded for GLM models. |
+| `cat_features` | `list` | Features classified as categorical/object. These undergo WOE encoding before GLM training, and are handled natively by GBM models. |
+
+<Note>
+**Numeric/Categorical Partition**: This partition drives
+all downstream decisions:
+**Dropped Features**: The `dropped` list provides a
+complete audit trail. Each entry records the feature name,
+its original type, and the specific reason for removal.
+
+<table style={{"border": "none", "borderCollapse": "collapse", "background": "transparent", "margin": 0}}>
+  <tbody>
+  <tr style={{"border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><td style={{"paddingRight": "16px", "fontWeight": "500", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><code>Numeric</code></td><td style={{"paddingRight": "12px", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>→</td><td style={{"verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>WOE encoding (GLM) or native handling (GBM).</td></tr>
+  <tr style={{"border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><td style={{"paddingRight": "16px", "fontWeight": "500", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><code>Categorical</code></td><td style={{"paddingRight": "12px", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>→</td><td style={{"verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>WOE encoding (GLM) or native handling (GBM).</td></tr>
+  <tr style={{"border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><td style={{"paddingRight": "16px", "fontWeight": "500", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}><code>Flow vars</code></td><td style={{"paddingRight": "12px", "whiteSpace": "nowrap", "verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>→</td><td style={{"verticalAlign": "top", "border": "none", "borderBottom": "none", "boxShadow": "none", "background": "transparent"}}>preserved for joins, never modeled.</td></tr>
+  </tbody>
+</table>
+</Note>

@@ -1,0 +1,34 @@
+---
+title: "AgentsTransitionResult"
+sidebarTitle: "AgentsTransitionResult"
+description: "AID.selector.interface.AgentsTransitionResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class AgentsTransitionResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\selector\transition\agents_transition.py#L313)
+</div>
+
+Transition analysis output — cross-agent relationship evidence.
+
+The final result of the transition analysis. Contains the
+per-pair transition vectors ready for plotting and inspection.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `vectors` | `dict[str, TransitionVectors]` | Per-agent-pair transition data. Keys are pair labels (e.g., `'1 vs. 2'`). Each value contains:<br />• mean*: Cross-bin target rates (E(T \| bin_i, bin_j))<br />with row/column totals.<br />• sig_mean*: Significance flags per cell (NaN = not<br />significant, value = significant difference from the marginal rate).<br />• count*: Observation counts per cross-bin cell. |
+
+<Note>
+**Decision Support**: The vectors provide the raw evidence
+for understanding ensemble diversity:
+
+- *Diagonal significance*: Where agents agree AND the cell
+  is significant — strong consensus on those samples.
+- *Off-diagonal significance*: Where agents disagree
+  meaningfully — the "contested" samples. The agent with
+  more significant off-diagonal cells is the stronger
+  auditor.
+- *Cell counts*: Low-count cells are unreliable — the
+  significance test may flag them but the evidence is weak.
+</Note>

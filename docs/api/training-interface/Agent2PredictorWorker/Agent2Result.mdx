@@ -1,0 +1,25 @@
+---
+title: "Agent2Result"
+sidebarTitle: "Agent2Result"
+description: "AID.learner.interface.Agent2Result"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class Agent2Result</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\learner\agents\agent2_predictor.py#L385)
+</div>
+
+Agent 2 output — the trained model prediction contract.
+
+The final result of the dense GLM training. Contains the
+probability predictions along with full feature lineage
+metadata for audit and downstream consumption.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | Prediction data — a single-column DataFrame of P(class=1) probabilities, indexed identically to the input data. |
+| `features` | `list` | Output column name(s) for the prediction (e.g., `['score']`). |
+| `selected` | `list` | WOE features that survived the two-stage selection (regularization + shadow pruning). |
+| `dropped` | `list` | Features that were candidates but removed during selection. |
+| `raw_features` | `list` | Original (raw input) feature names for the selected features — the business-facing identifiers. |

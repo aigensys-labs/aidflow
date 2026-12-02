@@ -1,0 +1,33 @@
+---
+title: "CatEncoderInput"
+sidebarTitle: "CatEncoderInput"
+description: "AID.data.interface.CatEncoderInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class CatEncoderInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\encode\cat_encoder.py#L278)
+</div>
+
+Categorical encoder fit input specification.
+
+Defines the training data and feature set required to
+execute the categorical encoding pipeline.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `train_set` | `pDF` | Training data. Must contain the target column and the categorical features to be encoded. This is the primary dataset on which gating and MBS merging are performed. |
+| `cat_features` | `list \| None` | *Default: `None`*<br />Categorical features to encode. If None, all non-target columns in `train_set` are used as candidates. |
+
+<Note>
+**Target Required**: Encoding is optimized against the
+target (MBS merging uses target response to determine
+neighbour categories). The target column must be present
+in `train_set`.
+
+**Feature Resolution**: If `cat_features` is None, the
+full column set (excluding target) is used. In practice,
+the Feature Cleaner stage typically resolves the categorical
+feature list before this stage.
+</Note>

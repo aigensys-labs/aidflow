@@ -1,0 +1,36 @@
+---
+title: "AgentPredictorInput"
+sidebarTitle: "AgentPredictorInput"
+description: "AID.selector.interface.AgentPredictorInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class AgentPredictorInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\selector\select\agent\champion_predictor.py#L317)
+</div>
+
+Champion agent fit input specification.
+
+Defines the data, features, and agent selection required
+to freeze the production model.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `train_set` | `pDF` | Training data (WOE-encoded for GLM / raw for GBM). Must contain the target column and all selected features. |
+| `test_set` | `pDF` | Test/OOT data (same encoding as train_set). Used for pre-flight diagnostics and the dual transform validation check. |
+| `features` | `list \| None` | *Default: `None`*<br />Champion feature subset (user-curated). If None, all selected features from the training agent are used. |
+| `agent_choice` | `int \| str` | *Default: `1`*<br />Champion agent identifier (key or name from the AGENTS registry). Determines which training agent's hyperparameters and feature set are inherited. |
+
+<Note>
+**Feature Resolution**: If `features` is None, the full
+selected feature list of the chosen training agent is used.
+If provided, it must be a subset of that agent's features.
+This allows the user to drop features with high SHAP drift
+or low incremental Gini (as identified in the Selection stage).
+
+**Data Requirements**: The data must be WOE-encoded for
+GLM agents (use `AgentPredictor.preprocess` first if
+starting from raw data). GBM agents accept raw features
+directly.
+</Note>

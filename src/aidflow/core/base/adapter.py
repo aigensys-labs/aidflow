@@ -244,6 +244,3 @@ class ModelAdapterBase(AdapterBase):
     def predict(self, data, preprocess: bool = False, **kwargs) -> pDF:
         """Adapter extension of model API - returns transform data - transform().data."""
         return self.transform(data, preprocess, **kwargs).data
-
-
-# ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬

@@ -1,0 +1,26 @@
+---
+title: "CatEncoderResult"
+sidebarTitle: "CatEncoderResult"
+description: "AID.data.interface.CatEncoderResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class CatEncoderResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\encode\cat_encoder.py#L312)
+</div>
+
+Categorical encoder output — category structure and feature lineage.
+
+The final result of the categorical encoding. Contains the
+category encoding maps, the transformed data, and full
+feature lineage metadata for downstream consumption.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | Transformed data — one column per encoded feature (merged categories, including 'Missing' category where applicable). |
+| `features` | `list` | All encoded categorical features (merged category names). |
+| `selected` | `list` | Original feature names that passed all gates and were encoded. |
+| `dropped` | `list` | Features that failed a gate (insufficient signal at original or encoded level). |
+| `fe_map` | `dict` | Mapping of original feature name → final encoded feature name (after min-share grouping). |
+| `encoding` | `dict` | Per-feature encoding maps (original category → merged category). Used by the WOE encoder for probability computation. |

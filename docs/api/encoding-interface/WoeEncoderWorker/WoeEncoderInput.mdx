@@ -1,0 +1,39 @@
+---
+title: "WoeEncoderInput"
+sidebarTitle: "WoeEncoderInput"
+description: "AID.data.interface.WoeEncoderInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class WoeEncoderInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\encode\woe_encoder.py#L404)
+</div>
+
+WOE encoder fit input specification.
+
+Defines the training data and feature lists required to
+execute the WOE encoding pipeline.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `train_set` | `pDF` | Training data. Must contain the target column and all features to be WOE-encoded. This is the primary dataset on which bin structures are learned. |
+| `num_features` | `list \| None` | *Default: `None`*<br />Numerical (already binned) features to WOE-encode. If None and cat_features is also None, all non-target columns are used. |
+| `cat_features` | `list \| None` | *Default: `None`*<br />Categorical features to WOE-encode. |
+
+<Note>
+**Encoded Features Required**: WOE encoding operates on
+already-encoded features (from the num/cat/ixn encoder
+stages). Raw continuous or label-encoded features are
+not directly supported — they must pass through the
+respective encoder first.
+
+**Interaction Features**: Interaction (binary 0/1) features
+from the ixn encoder are handled automatically — they are
+treated as a special category type and WOE-encoded
+alongside the other categorical features.
+
+**GLM-Only**: This encoding path is exclusively for GLM
+models. GBM models consume stable numerical and categorical
+features directly without WOE transformation.
+</Note>

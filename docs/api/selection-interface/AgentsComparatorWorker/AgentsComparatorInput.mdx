@@ -1,0 +1,34 @@
+---
+title: "AgentsComparatorInput"
+sidebarTitle: "AgentsComparatorInput"
+description: "AID.selector.interface.AgentsComparatorInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class AgentsComparatorInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\selector\compare\agents_comparator.py#L287)
+</div>
+
+Comparator input specification.
+
+Defines the evaluation data required to execute the
+multi-agent comparison and scoring.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | OOT evaluation data. Must contain the target column and all features required by the trained agents. This is the primary evidence set — the comparator scores all agents on this data. |
+
+<Note>
+**No Training Data Needed**: The comparison is purely a
+test-time diagnostic. It only requires one data sample
+where all agents can predict.
+
+**Agent Count**: Requires ≥ 2 agents for the cross-audit
+dimensions (audited/auditor). With a single agent, only
+performance and calibration are scored.
+
+**Binning**: Agents are binned into equal-population
+quantile bins (default: 10) for calibration and
+cross-transition analysis.
+</Note>

@@ -1,0 +1,26 @@
+---
+title: "NumEncoderResult"
+sidebarTitle: "NumEncoderResult"
+description: "AID.data.interface.NumEncoderResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class NumEncoderResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\encode\num_encoder.py#L313)
+</div>
+
+Numerical encoder output — bin structure and feature lineage.
+
+The final result of the numerical discretization. Contains
+the bin encoding maps, the transformed data, and full
+feature lineage metadata for downstream consumption.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | Transformed data — one column per encoded feature (grouped bin values, including 'Missing' category where applicable). |
+| `features` | `list` | All encoded numerical features (grouped bin names). |
+| `selected` | `list` | Original feature names that passed all gates and were encoded. |
+| `dropped` | `list` | Features that failed a gate (insufficient signal at original or encoded level). |
+| `fe_map` | `dict` | Mapping of original feature name → final encoded feature name (after min-bin-share grouping). |
+| `encoding` | `dict` | Per-feature encoding maps (original value → bin → grouped bin). Used by the WOE encoder for probability computation. |

@@ -1,0 +1,30 @@
+---
+title: "Agent3Input"
+sidebarTitle: "Agent3Input"
+description: "AID.learner.interface.Agent3Input"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class Agent3Input</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\learner\agents\agent3_predictor.py#L295)
+</div>
+
+Agent 3 fit input specification.
+
+Defines the training data and feature set required to
+execute the PLS-optimized GLM training pipeline.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `train_set` | `pDF` | Training data. Must contain the target column and WOE-encoded features. This is the primary dataset on which PLS component analysis and model fitting are performed. |
+| `woe_features` | `list \| None` | *Default: `None`*<br />WOE features to consider for selection. If None, all non-target columns in `train_set` are used as candidates. |
+
+<Note>
+**WOE-Encoded Required**: Agent 3 operates on WOE-encoded
+features. Ensure the WOE Encoder stage is completed before
+invoking this agent.
+
+**Feature Resolution**: If `woe_features` is None, the
+full column set (excluding target) is used.
+</Note>

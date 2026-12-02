@@ -1,0 +1,23 @@
+---
+title: "WoeStabilizerResult"
+sidebarTitle: "WoeStabilizerResult"
+description: "AID.data.interface.WoeStabilizerResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class WoeStabilizerResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\encode\woe_stabilizer.py#L621)
+</div>
+
+WOE Stabilizer output — the stabilized feature set.
+
+The final result of the temporal stability screening.
+Contains the stabilized WOE feature data along with full
+feature lineage metadata for audit and downstream consumption.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | WOE-encoded data restricted to the stable features only. (May be None for in-flow pipeline steps where the data is passed forward without materialization.) |
+| `features` | `WoeStabilizerFeatureResult` | Stable features: WOE names + original business names. |
+| `dropped` | `WoeStabilizerFeatureResult` | Unstable (dropped) features: WOE names + original business names. The implicit reason is temporal instability — the feature's target-separation was not consistent across time units. |

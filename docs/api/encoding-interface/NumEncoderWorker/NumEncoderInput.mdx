@@ -1,0 +1,31 @@
+---
+title: "NumEncoderInput"
+sidebarTitle: "NumEncoderInput"
+description: "AID.data.interface.NumEncoderInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class NumEncoderInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\encode\num_encoder.py#L281)
+</div>
+
+Numerical encoder fit input specification.
+
+Defines the training data and feature set required to
+execute the non-greedy binning pipeline.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `train_set` | `pDF` | Training data. Must contain the target column and the numerical features to be encoded. This is the primary dataset on which bin search and gating are performed. |
+| `num_features` | `list \| None` | *Default: `None`*<br />Numerical features to encode. If None, all non-target columns in `train_set` are used as candidates. |
+
+<Note>
+**Target Required**: Binning is optimized against the
+target. The target column must be present in `train_set`.
+
+**Feature Resolution**: If `num_features` is None, the
+full column set (excluding target) is used. In practice,
+the Feature Cleaner stage resolves the numerical feature 
+list before this stage.
+</Note>

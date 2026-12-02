@@ -1,0 +1,29 @@
+---
+title: "AgentsTransitionInput"
+sidebarTitle: "AgentsTransitionInput"
+description: "AID.selector.interface.AgentsTransitionInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class AgentsTransitionInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\selector\transition\agents_transition.py#L285)
+</div>
+
+Transition analysis input specification.
+
+Defines the evaluation data required to execute the cross-agent
+transition analysis.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | OOT evaluation data. Must contain the target column and all features required by the trained agents. This is the primary evidence set — the transition analysis evaluates all agents on this data to quantify agreement and disagreement. |
+
+<Note>
+**Agent Count**: Requires ≥ 2 agents (for at least one pair).
+The default is all registered agents.
+
+**Binning**: Agents are binned into equal-population quantile
+bins (default: 10). Both agents in a pair use the same bin
+count for comparability.
+</Note>

@@ -1,0 +1,30 @@
+---
+title: "AgentsPredictorInput"
+sidebarTitle: "AgentsPredictorInput"
+description: "AID.selector.interface.AgentsPredictorInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class AgentsPredictorInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\selector\predict\agents_predictor.py#L266)
+</div>
+
+Predictor input specification.
+
+Defines the data to predict on with all trained agents.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | Data to predict on. Must contain the target column and all features required by the trained agents. |
+
+<Note>
+**Preprocessing**: If the data is raw (not yet WOE-encoded),
+set the `preprocess` parameter at fit time to apply the
+full encoding pipeline before prediction. If the data is
+already model-ready, no preprocessing is needed.
+
+**Agent Count**: By default, all registered agents predict.
+Use `transform(data, agents=(1, 2))` to restrict to a
+subset.
+</Note>

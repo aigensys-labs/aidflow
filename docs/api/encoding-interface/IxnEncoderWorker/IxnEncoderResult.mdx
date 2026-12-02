@@ -1,0 +1,36 @@
+---
+title: "IxnEncoderResult"
+sidebarTitle: "IxnEncoderResult"
+description: "AID.data.interface.IxnEncoderResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class IxnEncoderResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\encode\ixn_encoder.py#L379)
+</div>
+
+Interaction encoder output — mined rules and feature lineage.
+
+The final result of the interaction extraction. Contains the
+binary interaction columns, the rule conditions, and full
+feature lineage metadata for downstream consumption.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | Binary (0/1) interaction columns — one column per mined rule. 1 if the observation matches the rule condition, 0 otherwise. |
+| `features` | `list` | All mined interaction names (e.g., `['ixn_0', 'ixn_1', ...]`). |
+| `selected` | `list` | Original features that contribute to at least one kept interaction. These features are "in use" by the interaction stage and should not be independently dropped downstream. |
+| `dropped` | `list` | Interaction names that were mined but failed the Gini gate. |
+| `fe_map` | `dict` | Mapping of interaction name → list of contributing feature names. Useful for understanding which original features drive each interaction. |
+| `encoding` | `dict` | Per-interaction encoding records (rule condition, type, stats). Contains the full rule definition for audit. |
+
+<Note>
+**Binary Output**: Each interaction is a discrete event
+(rule met / not met). These binary columns are directly
+consumable by the WOE encoder.
+
+**Interpretable**: Each interaction has a human-readable rule
+condition (e.g., `revenue > 500 AND segment == 'B'`),
+stored in the `encoding` dict.
+</Note>

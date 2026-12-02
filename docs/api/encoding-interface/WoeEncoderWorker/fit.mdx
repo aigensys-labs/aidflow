@@ -4,7 +4,7 @@ sidebarTitle: "fit"
 ---
 
 <div className="font-mono text-base my-3">
-  <strong>def WoeEncoderWorker.fit</strong>(self, inputs, fx_choice=REG.GINI, **params) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\encode\woe_encoder.py#L677)
+  <strong>def WoeEncoderWorker.fit</strong>(self, inputs, fx_choice=REG.GINI, **params) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\encode\woe_encoder.py#L664)
 </div>
 
 Fit WOE encoding on all encoded features.
@@ -16,13 +16,13 @@ power, and stores the final encoding.
 #### Parameters
 
 **`inputs`** : *`WoeEncoderEnvelope | WoeEncoderInput`*
-<div style={{"paddingLeft": "1.25rem", "marginTop": "0.25rem", "marginBottom": "1rem"}}>Input configuration containing train_set, target, and<br />feature lists.</div>
+<div style={{"paddingLeft": "1.25rem", "marginTop": "0.25rem", "marginBottom": "1rem"}}>Input configuration containing train_set, target, and feature lists.</div>
 
 **`fx_choice`** : *`str`*
 <div style={{"paddingLeft": "1.25rem", "marginTop": "0.25rem", "marginBottom": "1rem"}}>The bin pruning strategy. Defaults to REG.GINI.</div>
 
 **`**params`** : *`dict`*
-<div style={{"paddingLeft": "1.25rem", "marginTop": "0.25rem", "marginBottom": "1rem"}}>Runtime parameters passed to the internal fitter<br />(gini_cutoff, woe_alpha).</div>
+<div style={{"paddingLeft": "1.25rem", "marginTop": "0.25rem", "marginBottom": "1rem"}}>Runtime parameters passed to the internal fitter (gini_cutoff, woe_alpha).</div>
 
 
 #### Returns

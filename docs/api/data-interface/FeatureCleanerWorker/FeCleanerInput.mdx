@@ -1,0 +1,29 @@
+---
+title: "FeCleanerInput"
+sidebarTitle: "FeCleanerInput"
+description: "AID.data.interface.FeCleanerInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class FeCleanerInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\screen\fe_cleaner.py#L295)
+</div>
+
+FeatureCleaner fit input specification.
+
+Defines the training and test datasets required to execute
+the data quality screening and type enforcement pipeline.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `train_set` | `pDF` | Training data (in-sample). The primary dataset on which quality screening and type learning are performed. |
+| `test_set` | `pDF` | Test data (OOT). Used to verify type consistency against the training standards during the dual transformation. |
+| `dtypes` | `pSe` | Variable type classification per column (from the Data Loader stage). Drives the screening logic — numeric features are screened for noise, categorical for cardinality, etc. |
+
+<Note>
+**Both Sets Required**: The dual-set design allows the
+cleaner to verify type consistency on OOT data during
+the same pass — catching drift early before any modelling
+begins.
+</Note>

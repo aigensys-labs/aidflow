@@ -1,0 +1,29 @@
+---
+title: "ObsStabilizerInput"
+sidebarTitle: "ObsStabilizerInput"
+description: "AID.data.interface.ObsStabilizerInput"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class ObsStabilizerInput</strong>(ModelInput) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\screen\obs_stabilizer.py#L291)
+</div>
+
+ObservationStabilizer fit input specification.
+
+Defines the training data and feature set required to execute
+the outlier detection pipeline.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `train_set` | `pDF` | Training data (in-sample). The dataset on which outlier detection is performed. Must contain the numeric features used for anomaly scoring. |
+| `num_features` | `list` | Numeric features to use for outlier detection. These are the columns that define the feature space in which Isolation Forest operates. |
+| `cat_features` | `list \| None` | *Default: `None`*<br />Categorical features (informational only). Not used directly in outlier scoring (Isolation Forest requires numeric input) but preserved for pipeline context. |
+
+<Note>
+**Numeric-Only Scoring**: Isolation Forest operates on
+numeric feature space. Categorical features are not
+included in the anomaly score — the detection is based
+purely on numeric feature deviation.
+</Note>

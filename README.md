@@ -26,7 +26,6 @@
 
 </div>
 
----
 
 ## Why AIDflow?
 
@@ -39,7 +38,6 @@ It is also an **AI-orchestrable endpoint** — an endpoint that lets LLM agents 
 
 **If your scoring model must survive a committee review, AIDflow is your development environment.**
 
----
 
 ## Quick Start
 
@@ -97,10 +95,12 @@ prod.export_all('./production')
 # → self-contained scoring module
 ```
 
+<div align="center">
 
-[<img src="https://raw.githubusercontent.com/aigensys-labs/aidflow/main/docs/assets/aidflow-preview.gif" alt="AIDflow" width="500">](https://github.com/aigensys-labs/aidflow/blob/main/docs/assets/aidflow-preview.gif)
+[<img src="https://raw.githubusercontent.com/aigensys-labs/aidflow/main/docs/assets/aidflow-preview.gif" alt="AIDflow" width="600">](https://github.com/aigensys-labs/aidflow/blob/main/docs/assets/aidflow-preview.gif)
 
----
+</div>
+
 
 ## Documentation
 
@@ -109,8 +109,6 @@ prod.export_all('./production')
 - [Getting Started](https://aidflow.aigensys.com/getting-started/overview)
 - [User Guides](https://aidflow.aigensys.com/user-guides/data-phase)
 - [API Reference](https://aidflow.aigensys.com/api/execution-interface/Parameters)
-
----
 
 
 ## Capabilities
@@ -137,7 +135,6 @@ AIDflow decouples **user intent** from **mathematical execution** via a three-la
 
 **Practical effect:** switch from Lasso to ElasticNet by passing one parameter. The worker API, the state schema, and the reporting pipeline remain unchanged.
 
----
 
 ## Traditional ML vs AIDflow
 
@@ -152,7 +149,6 @@ AIDflow decouples **user intent** from **mathematical execution** via a three-la
 | **Reproducibility** | "Works on my machine"                          | Context-locked. Run-to-run identical.                                      |
 | **AI**              | Manual step-by-step orchestration              | Single-call pipeline → production DAG. Stateless, idempotent, AI-friendly. |
 
----
 
 ## Execution Pipeline
 
@@ -168,14 +164,12 @@ AIDflow decouples **user intent** from **mathematical execution** via a three-la
 
 > **Human-in-the-Loop:** Interactive adjustments, pause, inspect, re-configure at every boundary
 
----
 
 ## Requirements
 
 - Python **3.12+**
 - [Dependencies](https://github.com/aigensys-labs/aidflow/blob/main/pyproject.toml)
 
----
 
 ## Licensing
 
@@ -189,7 +183,6 @@ AIDflow decouples **user intent** from **mathematical execution** via a three-la
 [Full license → LICENSE](https://github.com/aigensys-labs/aidflow/blob/main/LICENSE) |
 [Learn more → fsl.software](https://fsl.software/)
 
----
 
 ## Citation
 

@@ -274,6 +274,3 @@ class Misc:
         """Delta between two timestamps."""
         kw = dict(format=format) | kwargs
         return pd.to_datetime(t1, **kw) - pd.to_datetime(t0, **kw)
-
-
-# ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬

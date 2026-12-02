@@ -1,0 +1,39 @@
+---
+title: "ObsStabilizerResult"
+sidebarTitle: "ObsStabilizerResult"
+description: "AID.data.interface.ObsStabilizerResult"
+---
+
+<div className="font-mono text-base my-3">
+  <strong>class ObsStabilizerResult</strong>(ModelResult) [[source]](https://github.com/aigensys-labs/aidflow/blob/main/AID/\\TRUENAS\aig_modeling\_Products\AID\1_0_Lib\AID\data\screen\obs_stabilizer.py#L325)
+</div>
+
+ObservationStabilizer output — the outlier-filtered dataset.
+
+The final result of the observation-level screening stage.
+Contains the clean data (outliers removed) and the outlier
+flags for audit and inspection.
+
+#### Attributes
+
+| Attribute | Type | Description |
+| :--- | :--- | :--- |
+| `data` | `pDF` | Cleaned training data. Observations flagged as outliers are removed. The result is in native Pandas/NumPy dtypes (Arrow conversion boundary) — ready for downstream ML libraries (LightGBM, Scikit-Learn, etc.). |
+| `outliers` | `pDF` | Outlier flags per observation. Contains the OUTLIER column (1 = outlier, 0 = inlier) and the original row indices. Used for audit trail and user inspection. |
+
+<Note>
+**Memory Boundary**: The returned data is converted to
+native Pandas dtypes at this stage (the final step of the
+screening phase). This single-conversion boundary minimizes
+peak pipeline memory by ensuring native allocations only
+occur on the finalized, reduced dataset.
+
+**Flag, Don't Drop**: The outlier flags are preserved in the
+`outliers` field. The decision to exclude is already made
+(reflected in `data`), but the flags remain available for
+user review and potential override.
+
+**Contamination Rate**: The proportion of removed outliers
+equals the configured `th_outliers` threshold (default
+1%). Users can adjust this interactively via `update`.
+</Note>

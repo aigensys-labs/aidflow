@@ -554,6 +554,3 @@ class DataEncoderProcessor(FitterModelBase[Fitter]):
         return EncoderResult(
             train_set=train, test_set=test, features=dt.index.to_list(), dtypes=dt
         )
-
-
-# ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
