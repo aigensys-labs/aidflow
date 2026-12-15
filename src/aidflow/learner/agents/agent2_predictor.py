@@ -469,7 +469,7 @@ class Agent2Predictor(Processor, ModelBase):
 
     Notes
     -----
-    **Correlated Groups**: The regularization strategies
+    **Correlated Groups**: The regularization strategies 
     handle correlated feature groups simultaneously:
     - Lasso picks ONE from a group.
     - ElasticNet keeps ALL with stable coefficients.

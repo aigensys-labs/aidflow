@@ -61,32 +61,32 @@ class Arrow:
 
         Parameters
         ----------
-        safe_conversion : bool = False
-            When True, the resulting DataFrame is guaranteed to have
-            standard numpy dtypes (no `ArrowDtype` markers), at the
+        safe_conversion : bool = False 
+            When True, the resulting DataFrame is guaranteed to have 
+            standard numpy dtypes (no `ArrowDtype` markers), at the 
             cost of an additional memory copy. When False, the conversion
             is zero-copy but may retain Arrow-backed dtypes.
 
-        input_columns : list = None
-            Optional list of expected column names. If provided,
-            only these columns are extracted from the input Arrow
-            Table (others are dropped). If `validate_input` is True,
+        input_columns : list = None 
+            Optional list of expected column names. If provided, 
+            only these columns are extracted from the input Arrow 
+            Table (others are dropped). If `validate_input` is True, 
             missing columns raise a `KeyError`.
 
-        convert_output : bool | list = None
-            Controls output conversion back to `pa.Table`. If `True`,
-            the entire result is converted. If a list of ids [string|int],
+        convert_output : bool | list = None  
+            Controls output conversion back to `pa.Table`. If `True`, 
+            the entire result is converted. If a list of ids [string|int], 
             only those results as res[id] in the output are converted to
-            Arrow arrays (e.g. result object is dict or list with inner dfs).
+            Arrow arrays (e.g. result object is dict or list with inner dfs). 
             If `None` or `False`, the output is returned as-is (Pandas).
 
-        preserve_index : bool = True
-            Whether to preserve the DataFrame index during the
-            Pandas → Arrow conversion.
+        preserve_index : bool = True 
+            Whether to preserve the DataFrame index during the 
+            Pandas → Arrow conversion. 
 
-        validate_input : bool = True
-            Whether to raise an error when expected columns are missing from
-            the input Arrow Table.
+        validate_input : bool = True 
+            Whether to raise an error when expected columns are missing from 
+            the input Arrow Table. 
 
         Example:
             >>> contract = Arrow.Contract(
@@ -293,8 +293,8 @@ class Arrow:
             ...     convert_output  = False,
             ... ))
             ... def train_model(df: pDF) -> pDF:
-            ...     # converted input df is guaranteed to have only chosen
-            ...     # input_columns and be a pandas standard DataFrame with
+            ...     # converted input df is guaranteed to have only chosen  
+            ...     # input_columns and be a pandas standard DataFrame with 
             ...     # `standard dtypes`
             ...     return df.describe()
             ...
@@ -304,9 +304,9 @@ class Arrow:
             ...     convert_output  = True,
             ... ))
             ... def train_model(df: pDF) -> pDF:
-            ...     # converted input df is guaranteed to have only chosen
+            ...     # converted input df is guaranteed to have only chosen 
             ...     # input_columns and be a pandas DataFrame with Arrow backend
-            ...     return df.describe()
+            ...     return df.describe()            
             >>>
             >>> # Accepts both:
             >>> result = train_model(pandas_df)      # Passthrough

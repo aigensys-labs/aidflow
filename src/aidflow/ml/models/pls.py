@@ -513,7 +513,7 @@ class BinaryPLSBase(FitBase, BinaryPLSPredictBase):
 class BinaryPLSRegression(BinaryPLSBase):
     """
     Partial Least Squares Regression (PLS) wrapper optimized for binary classification.
-    Once optimal number of components is found, `inference model is logit` trained on
+    Once optimal number of components is found, `inference model is logit` trained on 
     chosen components.
 
     Specifically designed for WOE features with binary target: it utilizes the fact that
@@ -523,55 +523,55 @@ class BinaryPLSRegression(BinaryPLSBase):
     ---------
     1. Sets up the cross-validation splits.
     2. Loops through component counts from 1 up to `max_components`.
-    3. For each component (i-th iteration) fits a PLS regression on
-       training folds and transforms both training and validation data into
+    3. For each component (i-th iteration) fits a PLS regression on 
+       training folds and transforms both training and validation data into 
        the latent space.
-    4. Trains a Logistic Regression model on the
-       transformed training data and predicts probabilities for both training
+    4. Trains a Logistic Regression model on the 
+       transformed training data and predicts probabilities for both training 
        and validation sets.
-    5. Computes the Gini coefficient for the validation
+    5. Computes the Gini coefficient for the validation 
        set. This is averaged across all CV folds for stability.
-    6. Performs DeLong's test to compare the current validation predictions
-       against the best-so-far predictions.
-       This yields a p-value indicating if the improvement is statistically
+    6. Performs DeLong's test to compare the current validation predictions 
+       against the best-so-far predictions. 
+       This yields a p-value indicating if the improvement is statistically 
        significant (below `alpha`).
-    7. If the improvement is significant, the current component count becomes
-       the new "best". If not, a patience counter increments.
-    8. The loop terminates if loop is exhausted or the counter exceeds
+    7. If the improvement is significant, the current component count becomes 
+       the new "best". If not, a patience counter increments. 
+    8. The loop terminates if loop is exhausted or the counter exceeds 
        `early_stopping`, preventing overfitting.
 
     Parameters
     ----------
     max_components : int, optional
-        The maximum number of PLS components to evaluate during the search.
+        The maximum number of PLS components to evaluate during the search. 
         Default is 10.
 
     alpha : float, optional
-        The significance level for the statistical test (DeLong's test) comparing
-        Gini improvements. A lower alpha requires stronger evidence for component
+        The significance level for the statistical test (DeLong's test) comparing 
+        Gini improvements. A lower alpha requires stronger evidence for component 
         addition. Default is 0.05.
-
+        
     cv : int, optional
-        The number of cross-validation folds used to estimate model performance
+        The number of cross-validation folds used to estimate model performance 
         during the component search. Default is 3.
 
     max_iter : int, optional
-        The maximum number of iterations for the PLS solver convergence.
+        The maximum number of iterations for the PLS solver convergence. 
         Default is 500.
 
     tol : float, optional
         The tolerance for the PLS solver convergence. Default is 1e-6.
 
     random_state : int, optional
-        The seed for the random number generator used in sampling and cross-validation.
+        The seed for the random number generator used in sampling and cross-validation. 
         Default is 42.
 
     early_stopping : int, optional
-        The number of consecutive components without a significant Gini improvement
+        The number of consecutive components without a significant Gini improvement 
         before stopping the search. Default is 3.
 
     n_components : int, optional
-        If provided, skips the optimization search and fits the PLS model with
+        If provided, skips the optimization search and fits the PLS model with 
         exactly this number of components. Default is None.
 
     verbose : bool, optional
@@ -579,13 +579,13 @@ class BinaryPLSRegression(BinaryPLSBase):
 
     scale : bool, optional
         Whether to scale the input features before fitting PLS. Default is False.
-        With WOE Features setting scale=True is discouraged as it causes loss in
+        With WOE Features setting scale=True is discouraged as it causes loss in 
         loadings interpretability.
 
     solver : Literal['pls'], optional
-        Specifies the underlying estimator. Currently only 'pls' is supported.
+        Specifies the underlying estimator. Currently only 'pls' is supported. 
         Default is 'pls'.
-
+        
     Example
     -------
     >>> model = BinaryPLSRegression(max_components=15, alpha=0.01, cv=5)

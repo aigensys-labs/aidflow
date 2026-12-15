@@ -144,14 +144,14 @@ class _AblationSolver(ABC):
         covariance matrices, etc.).
 
         **Performance Note:**
-        - **GLM solver**: The reduced beta vectors  are computed from the
-          training data and are independent of the eval set. Updating the
-          eval set is essentially free — the next `compute()` call will
-          simply predict on the new data using the already-computed betas.
+        - **GLM solver**: The reduced beta vectors  are computed from the 
+          training data and are independent of the eval set. Updating the 
+          eval set is essentially free — the next `compute()` call will 
+          simply predict on the new data using the already-computed betas. 
           O(p × Z) matrix multiplications, where Z is the eval set size.
 
-        - **GBM solver**: The reduced estimators are computed from the training
-          data and are independent of the eval set. The estimators remain cached
+        - **GBM solver**: The reduced estimators are computed from the training 
+          data and are independent of the eval set. The estimators remain cached 
           and `update()` is significantly faster (prediction only, no refit).
 
         Parameters:
@@ -774,7 +774,7 @@ class FeatureAblation:
       enabling data-driven decisions about data collection scope.
     - **Monitoring Baseline**: Establishes the expected contribution
       of each feature, against which PSI and performance drift can
-      be monitored.
+      be monitored.        
     """
 
     def __init__(
@@ -805,12 +805,12 @@ class FeatureAblation:
                 Must contain all features of the model.
             y (pSe | NDArray): The binary target used in the original model fit.
             eval_set : tuple[list[pDF | NDArray, pSe | NDArray], ...]
-                Evaluation set pairs - matrix of shape (Z, p)
+                Evaluation set pairs - matrix of shape (Z, p)         
                 with binary target vector (Z,). Validation / Test samples.
             subset (list | None): Optional list of feature names to
                 evaluate. If None, all features are assessed.
                 Useful for focused analysis on a shortlist.
-
+                
         Returns:
             pDF | list[pDF]: The ablation results table with columns:
                 - `Feature`: Feature name.

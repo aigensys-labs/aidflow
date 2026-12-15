@@ -311,27 +311,27 @@ class FitterBase(Generic[FitParamsT], IOBase, DashMixin, ValidationDataclass):
 
     *FitterBase Provides standard init:*
 
-    >>>
+    >>> 
     model  = None
     result = None by FittedResult()
     stats  = None
     _relay = None by FitterDataRelay()
 
-    >>>
+    >>> 
     def __init__(
-        self,
-        fx_choice:  RegGet.Choice | str | dict,
-        params:     FitParams,
-        setup:      Parameters = None,
+        self, 
+        fx_choice:  RegGet.Choice | str | dict, 
+        params:     FitParams, 
+        setup:      Parameters = None, 
         verbose:    bool = True
     ):
         self.fx:     FitConfig = self.FREG.get(fx_choice)
         self.params: FitParams = params
-        self.setup: Parameters = setup
-        self.verbose:     bool = verbose
-    >>>
-        self.model = self.fx.build(params=self.prm)
-        self._fx   = fx_choice
+        self.setup: Parameters = setup     
+        self.verbose:     bool = verbose        
+    >>>     
+        self.model = self.fx.build(params=self.prm)                
+        self._fx   = fx_choice   
     """
 
     _sanitize: list = ["stats", "_dashboard", FIT.UPDATE, FIT.SYNC]
@@ -541,18 +541,18 @@ class TransformerBase(
 
     Provides standard init:
 
-    >>>
+    >>> 
     def __init__(
-        self,
-        fit_choice: RegGet.Choice,
-        fit_params: FitParams,
+        self, 
+        fit_choice: RegGet.Choice, 
+        fit_params: FitParams, 
         setup:      Parameters,
         trn_params: TransParams = None,
         verbose:    bool = True
     ):
         self.f_fx    = fit_choice
         self.f_prm   = fit_params
-        self.setup   = setup
+        self.setup   = setup  
         self.t_prm   = trn_params
         self.verbose = verbose
     """
@@ -630,7 +630,7 @@ class TransformerBase(
 
         >>>
         self.fitter = Fitter(self.f_fx, self.f_prm, self.setup, verbose = self.verbose)
-        self.fitter.fit(data)
+        self.fitter.fit(data)        
         """
         self.fitter = self.ModelFitter(
             self.f_fx, self.f_prm, self.setup, verbose=self.verbose
@@ -900,7 +900,7 @@ class ModelProcessorBase(
     >>>
     def __init__(self, setup:Parameters):
         self.processor = ProcessorBase(DESC, self.ModelTransformer)
-        self.setup = setup
+        self.setup = setup    
     """
 
     MODEL: str = None
@@ -1069,7 +1069,7 @@ class ModelBase(IOBase):
     """
     MODEL Base: Mandatory signature to all AIG models.
 
-    Each model must inherit from Processor and ModelBase, wheras ModelBase on the right.
+    Each model must inherit from Processor and ModelBase, wheras ModelBase on the right.    
 
     Default sanitization:
     _sanitize: list = [FIT.INPUTS, FIT.UPDATE]
@@ -1087,7 +1087,7 @@ class ModelBase(IOBase):
 
     *ModelBase Provides standard init:*
 
-    >>>
+    >>> 
     fitter: FitterT       = None
     params: Parameters    = None
     choice: RegGet.Choice = None
@@ -1097,7 +1097,7 @@ class ModelBase(IOBase):
 
     *ModelBase Provides standard fit-transform functionality for its worker:*
 
-    >>>
+    >>> 
     fit_transform() → fit - transform
     update_transform() → update - transform
 
@@ -1358,7 +1358,7 @@ class ModelBaseDual(ModelBase):
 
     MODEL Base: Mandatory signature to all AIG models.
 
-    Each model must inherit from Processor and ModelBase, wheras ModelBase on the right.
+    Each model must inherit from Processor and ModelBase, wheras ModelBase on the right.    
 
     Default sanitization:
     _sanitize: list = [FIT.INPUTS, FIT.UPDATE]
@@ -1371,7 +1371,7 @@ class ModelBaseDual(ModelBase):
 
     *ModelBase Provides standard init:*
 
-    >>>
+    >>> 
     fitter: FitterT       = None
     params: Parameters    = None
     choice: RegGet.Choice = None
@@ -1381,7 +1381,7 @@ class ModelBaseDual(ModelBase):
 
     *ModelBase Provides standard fit-transform functionality for its worker:*
 
-    >>>
+    >>> 
     fit_transform - pipe fit - transform
     update_transform - pipe update - transform
     """

@@ -211,7 +211,7 @@ class FittedResultBase:
     Example:
         >>> # Offload all results for a specific model
         >>> FittedResult.offload('AIGFLOW.Data.loader', project_sig)
-        >>>
+        >>> 
         >>> # Access later - transparently loaded from disk
         >>> df = worker_instance.result.train_data
     """

@@ -493,7 +493,7 @@ class FeatureCleaner(Processor, ModelBaseDual):
     >>> result.features      # All surviving features
     >>> result.num_features  # Numeric features
     >>> result.cat_features  # Categorical features
-    >>> result.dropped       # Removed features + reasons
+    >>> result.dropped       # Removed features + reasons    
     """
 
     def _save(self, save_path) -> None:

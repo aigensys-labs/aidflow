@@ -379,7 +379,7 @@ class AgentsPredictor(Processor, ModelBase):
     **Not Analytical**: This model does not score, rank, or
     compare agents. It simply produces the synchronized
     predictions that the analytical stages (Comparator,
-    Transition) consume.
+    Transition) consume. 
 
     **Agent Selection**: By default, all registered agents
     predict. Use `transform(data, agents=(1, 2))` to restrict

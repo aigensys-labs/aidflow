@@ -800,9 +800,9 @@ class ModelStability:
         expected (str): The label for the reference sample
             (e.g., 'Train' or 'Valid').
         report_path (Path): Optional path for saving report artifacts.
-        is_load (bool): Indicator whether previously created HTML
+        is_load (bool): Indicator whether previously created HTML 
             artifacts can be used.
-        is_save_only (bool): Set to True to save static HTML object
+        is_save_only (bool): Set to True to save static HTML object 
             and exit (is_load is ignored).
 
     Example:
@@ -942,9 +942,9 @@ class FeaturesCorrelation:
     Parameters:
         corr_mx (pDF): The pre-computed correlation matrix.
         report_path (Path): Path for saving the heatmap artifact.
-        is_load (bool): Indicator whether previously created HTML
+        is_load (bool): Indicator whether previously created HTML 
             artifacts can be used.
-        is_save_only (bool): Set to True to save static HTML object
+        is_save_only (bool): Set to True to save static HTML object 
             and exit (is_load is ignored).
 
     Example:
@@ -1134,9 +1134,9 @@ class FeaturesPredictiveness:
         binning (dict): Pre-computed WOE overview data containing
             per-feature bin tables and a summary table.
         report_path (Path): Path for saving the detailed grid artifact.
-        is_load (bool): Indicator whether previously created HTML
+        is_load (bool): Indicator whether previously created HTML 
             artifacts can be used.
-        is_save_only (bool): Set to True to save static HTML object
+        is_save_only (bool): Set to True to save static HTML object 
             and exit (is_load is ignored).
 
     Example:
@@ -1388,11 +1388,11 @@ class FeaturesStability:
     Parameters:
         stability (dict): Pre-computed stability results from
             `DashStats.fe_stability`.
-        report_path (dict[str, Path]): Train-Test Path for saving stability
+        report_path (dict[str, Path]): Train-Test Path for saving stability 
             figure artifacts.
-        is_load (bool): Indicator whether previously created HTML
+        is_load (bool): Indicator whether previously created HTML 
             artifacts can be used.
-        is_save_only (bool): Set to True to save static HTML object
+        is_save_only (bool): Set to True to save static HTML object 
             and exit (is_load is ignored).
 
     Example:

@@ -217,10 +217,10 @@ class RegGet:
         Config can be provided either as:
         - per fit option (name):
         >>> config = dict(
-                name1: dict(verbose=0),
+                name1: dict(verbose=0), 
                 name2: ...
             )
-
+            
         - general setting for all options:
         >>> config = dict(verbose=0)
         """
@@ -238,7 +238,7 @@ class RegGet:
 
 class ModelRegistry(DictClass, frozen=False):
     """
-    AIGFLOW Models Registry → Auto populated by all used models and their
+    AIGFLOW Models Registry → Auto populated by all used models and their 
     fitter options during the AID package import.
 
     >>> Models Registry Overview via AID UI:
@@ -247,7 +247,7 @@ class ModelRegistry(DictClass, frozen=False):
 
     ► reg.list()
       → provides all available main MODELs linked to their modules
-      → each main MODEL may have several fit options (Fitters) given their "name"
+      → each main MODEL may have several fit options (Fitters) given their "name"    
 
     Get Fitter from Registry:
     >>> reg.get(MODEL, name)
@@ -257,7 +257,7 @@ class ModelRegistry(DictClass, frozen=False):
     Help for Fitter from Registry:
     >>> reg.get(MODEL, name).help()
     <or>
-    >>> reg.MODEL.name.help()
+    >>> reg.MODEL.name.help() 
     """
 
     @classmethod
@@ -671,7 +671,7 @@ class _FitMethods:
         Standardized fit/transform call across ML libraries.
         _fit | _update | _transform can be defined to customize target respective methods.
 
-        For instance, we can define custom _fit to introduce one more
+        For instance, we can define custom _fit to introduce one more 
         layer between api and inner model as:
 
         >>> def _fit(self, *args, **kwargs):
@@ -809,7 +809,7 @@ class FitConfig(DictDataclass, FitVerifyApi):
     - Layer 1: Public API → Framework-Controlled, Cannot Be Overridden → build / fit / model / estimator / params / help
     - Layer 2: Defining   → Subclass-Controlled, Must Be Implemented   → `_build` / _fit / _transform / _model /...
     - Layer 3: Custom     → Free Extensions, Any Custom Public methods → get_result / get_extra / extract_features /...
-    \n─────────────────────────────────────────────────────────────\n
+    \n─────────────────────────────────────────────────────────────\n   
 
     - Fitter `Defining Methods at Layer 2` (below public API):
         - _build()     → mandatory: constructs internal model (ChosenFitter)
@@ -818,17 +818,17 @@ class FitConfig(DictDataclass, FitVerifyApi):
         - _process()   → optional: overrides default process routing
         - _update()    → optional: overrides default update routing
         - _transform() → optional: overrides default transform routing
-    \n─────────────────────────────────────────────────────────────\n
+    \n─────────────────────────────────────────────────────────────\n   
     - NOTE Fitter must define _build not build \n
-    \n─────────────────────────────────────────────────────────────\n
+    \n─────────────────────────────────────────────────────────────\n   
 
     - `_build()`:
         - the only `mandatory` construction block
         - defines `ChosenFitter` and how parameters are processed and propagated to it
         - the ._build() is used when calling `Fitter API via .build()` :
-            - e.g. fx = Fitter(config=config).build(params=params)
+            - e.g. fx = Fitter(config=config).build(params=params) 
                 ► this builds internal ► `self.model = self._build(...) ◄` of targeted ChosenFitter
-            - once fx is built, we can operate on it as other defining methods show
+            - once fx is built, we can operate on it as other defining methods show  
 
     >>> def _build(self, params:FitParams, config:dict) -> ChosenFitter:
     >>>     ...
@@ -839,37 +839,37 @@ class FitConfig(DictDataclass, FitVerifyApi):
 
     - `_model`:
         - when custom _fit() / _transform() / _update() / _process() is used `_model` should be defined
-        - define _model to obtain IDE support as a simple property link and use in custom _fit/_transform:
+        - define _model to obtain IDE support as a simple property link and use in custom _fit/_transform: 
 
     >>> @property
-    >>> def _model(self) -> ChosenFitter:
+    >>> def _model(self) -> ChosenFitter: 
     >>>   return self.model
-    \n─────────────────────────────────────────────────────────────\n
+    \n─────────────────────────────────────────────────────────────\n   
 
     - `_fit()`:
         - if defined it `provides full control` of ChosenFitter fit behavior
-        - not defining falls back to execute `default` when calling fx.fit(...): self.model.fit(*args, **kwargs)
+        - not defining falls back to execute `default` when calling fx.fit(...): self.model.fit(*args, **kwargs)    
         - `returns self`
-        - fit/_fit always `returns self of the Fitter` (not ChosenFitter)
+        - fit/_fit always `returns self of the Fitter` (not ChosenFitter) 
         - thus other custom methods of Fitter can be chained
 
     >>> def _fit(self, ar1, ..., kw1=1, ...) -> ChosenFitter:
     >>>     return self._model.fit_custom(ar1,...)
     NOTE that we are operating on built self.model its own api..thus any `ChosenFitter method` can be used.\n
     Thus, we can standardize call to various libraries/packages to our API neeeds.
-    \n─────────────────────────────────────────────────────────────\n
+    \n─────────────────────────────────────────────────────────────\n   
 
     - `_transform()`:
         - if defined it `provides full control` of ChosenFitter transform/predict etc.
-        - not defining falls back to execute `default` when calling fx.transform(...): self.model.transform(*args, **kwargs)
+        - not defining falls back to execute `default` when calling fx.transform(...): self.model.transform(*args, **kwargs)   
         - returns fx(*args, **kwargs)
 
     >>> def _transform(self, data:pDF) -> np.ndarray:
     >>>     pred = self._model.predict(data)
-    >>>     return np.where(pred == -1, 1, 0) # standard to 0 / 1
+    >>>     return np.where(pred == -1, 1, 0) # standard to 0 / 1        
     NOTE that we are operating on built self.model its own api..thus any `ChosenFitter method` can be used.\n
     Thus, we can standardize call output of various libraries/packages to our API neeeds.
-    \n─────────────────────────────────────────────────────────────\n
+    \n─────────────────────────────────────────────────────────────\n   
 
     - `_update()`:
         - if defined it runs custom logic of _update otherwise tries to call ChosenFitter.update()
@@ -878,8 +878,8 @@ class FitConfig(DictDataclass, FitVerifyApi):
     - `_process()`:
         - if defined it runs custom logic of _result otherwise tries to call ChosenFitter.result()
         - returns fx(*args,**kwargs)
-
-    \n─────────────────────────────────────────────────────────────\n
+        
+    \n─────────────────────────────────────────────────────────────\n   
     - Any `Custom Methods` can be defined in Fitter and called directly:
         - e.g. `get_result()`, `get_extra()`, ...
         - serves as helpers to obtain any custom output from ChosenFitter fitted state
@@ -888,28 +888,28 @@ class FitConfig(DictDataclass, FitVerifyApi):
     >>> def get_result(self):
     >>>     return {k: self._model.result[k] for k in Dataclass.get_names(FitResult)}
 
-    >>> def get_extra(self, data: pDF) -> np.ndarray:
-    >>>     return scale(self._model.decision_function(data))
+    >>> def get_extra(self, data: pDF) -> np.ndarray:            
+    >>>     return scale(self._model.decision_function(data))             
 
-    \n─────────────────────────────────────────────────────────────\n
+    \n─────────────────────────────────────────────────────────────\n   
     - `Built model's Methods at Layer 1` (public API) to use registred fitter with:
         - help():       provides guidelines about parameters and usage of fitter
         - build():      executes `_build()` defined in fitter and creates internal `self.model` of ChosenFitter
         - fit():        default executes self.model.fit(...)       | or custom defined _fit()
         - process():    default executes self.model.process(...)   | or custom defined _process()
         - update():     default executes self.model.update(...)    | or custom defined _update()
-        - transform():  default executes self.model.transform(...) | or custom defined _transform()
-
+        - transform():  default executes self.model.transform(...) | or custom defined _transform()        
+        
     - `Built model's Custom Methods at Layer 1` defined directly in Fitter (goes to Layer 1 directly), e.g.:
         - get_result(): define if custom result of self.model is required → direct link to property `result`
         - get_extra():  define if custom extras (any custom output) from self.model is required
 
-    \n─────────────────────────────────────────────────────────────\n
+    \n─────────────────────────────────────────────────────────────\n   
     - `Built model's standard properties at Layer 1`:
         - model:     provides built internal self.model once .build() is executed → mutable state given fit() etc.
         - estimator: provides built internal self.estimator once .build() is executed → non-mutable state, i.e. orig self.model
         - params:    provides default or built params of Fitter
-        - `result`:  default provides built model | or returns custom `get_result() if defined in Fitter`
+        - `result`:  default provides built model | or returns custom `get_result() if defined in Fitter`                
     """
 
     config: dict = {}
@@ -1096,12 +1096,12 @@ class FitRegister:
         Register a Fitter option under chosen name of the main MODEL (flow-step) to REGISTRY.
 
         Base class `FitConfig` provides standard API for end-users with methods/properties as below.
-
+            
         Architecture of Layer 1 - Layer 2 - Layer 3:
         - Layer 1: Public API → Framework-Controlled, Cannot Be Overridden → build / fit / model / estimator / params / help
         - Layer 2: Defining   → Subclass-Controlled, Must Be Implemented   → `_build` / _fit / _transform / _model /...
         - Layer 3: Custom     → Free Extensions, Any Custom Public methods → get_result / get_extra / extract_features /...
-        \n─────────────────────────────────────────────────────────────\n
+        \n─────────────────────────────────────────────────────────────\n   
 
         - Fitter `Defining Methods at Layer 2` (below public API):
             - _build()     → mandatory: constructs internal model (ChosenFitter)
@@ -1110,17 +1110,17 @@ class FitRegister:
             - _process()   → optional: overrides default process routing
             - _update()    → optional: overrides default update routing
             - _transform() → optional: overrides default transform routing
-        \n─────────────────────────────────────────────────────────────\n
+        \n─────────────────────────────────────────────────────────────\n   
         - NOTE Fitter must define _build not build \n
-        \n─────────────────────────────────────────────────────────────\n
+        \n─────────────────────────────────────────────────────────────\n   
 
         - `_build()`:
             - the only `mandatory` construction block
             - defines `ChosenFitter` and how parameters are processed and propagated to it
             - the ._build() is used when calling `Fitter API via .build()` :
-                - e.g. fx = Fitter(config=config).build(params=params)
+                - e.g. fx = Fitter(config=config).build(params=params) 
                     ► this builds internal ► `self.model = self._build(...) ◄` of targeted ChosenFitter
-                - once fx is built, we can operate on it as other defining methods show
+                - once fx is built, we can operate on it as other defining methods show  
 
         >>> def _build(self, params:FitParams, config:dict) -> ChosenFitter:
         >>>     ...
@@ -1131,37 +1131,37 @@ class FitRegister:
 
         - `_model`:
             - when custom _fit() / _transform() / _update() / _process() is used `_model` should be defined
-            - define _model to obtain IDE support as a simple property link and use in custom _fit/_transform:
+            - define _model to obtain IDE support as a simple property link and use in custom _fit/_transform: 
 
         >>> @property
-        >>> def _model(self) -> ChosenFitter:
+        >>> def _model(self) -> ChosenFitter: 
         >>>   return self.model
-        \n─────────────────────────────────────────────────────────────\n
+        \n─────────────────────────────────────────────────────────────\n   
 
         - `_fit()`:
             - if defined it `provides full control` of ChosenFitter fit behavior
-            - not defining falls back to execute `default` when calling fx.fit(...): self.model.fit(*args, **kwargs)
+            - not defining falls back to execute `default` when calling fx.fit(...): self.model.fit(*args, **kwargs)    
             - `returns self`
-            - fit/_fit always `returns self of the Fitter` (not ChosenFitter)
+            - fit/_fit always `returns self of the Fitter` (not ChosenFitter) 
             - thus other custom methods of Fitter can be chained
 
         >>> def _fit(self, ar1, ..., kw1=1, ...) -> ChosenFitter:
         >>>     return self._model.fit_custom(ar1,...)
         NOTE that we are operating on built self.model its own api..thus any `ChosenFitter method` can be used.\n
         Thus, we can standardize call to various libraries/packages to our API neeeds.
-        \n─────────────────────────────────────────────────────────────\n
+        \n─────────────────────────────────────────────────────────────\n   
 
         - `_transform()`:
             - if defined it `provides full control` of ChosenFitter transform/predict etc.
-            - not defining falls back to execute `default` when calling fx.transform(...): self.model.transform(*args, **kwargs)
+            - not defining falls back to execute `default` when calling fx.transform(...): self.model.transform(*args, **kwargs)   
             - returns fx(*args, **kwargs)
 
         >>> def _transform(self, data:pDF) -> np.ndarray:
         >>>     pred = self._model.predict(data)
-        >>>     return np.where(pred == -1, 1, 0) # standard to 0 / 1
+        >>>     return np.where(pred == -1, 1, 0) # standard to 0 / 1        
         NOTE that we are operating on built self.model its own api..thus any `ChosenFitter method` can be used.\n
         Thus, we can standardize call output of various libraries/packages to our API neeeds.
-        \n─────────────────────────────────────────────────────────────\n
+        \n─────────────────────────────────────────────────────────────\n   
 
         - `_update()`:
             - if defined it runs custom logic of _update otherwise tries to call ChosenFitter.update()
@@ -1170,8 +1170,8 @@ class FitRegister:
         - `_process()`:
             - if defined it runs custom logic of _result otherwise tries to call ChosenFitter.result()
             - returns fx(*args,**kwargs)
-
-        \n─────────────────────────────────────────────────────────────\n
+            
+        \n─────────────────────────────────────────────────────────────\n   
         - Any `Custom Methods` can be defined in Fitter and called directly:
             - e.g. `get_result()`, `get_extra()`, ...
             - serves as helpers to obtain any custom output from ChosenFitter fitted state
@@ -1180,28 +1180,28 @@ class FitRegister:
         >>> def get_result(self):
         >>>     return {k: self._model.result[k] for k in Dataclass.get_names(FitResult)}
 
-        >>> def get_extra(self, data: pDF) -> np.ndarray:
-        >>>     return scale(self._model.decision_function(data))
+        >>> def get_extra(self, data: pDF) -> np.ndarray:            
+        >>>     return scale(self._model.decision_function(data))             
 
-        \n─────────────────────────────────────────────────────────────\n
+        \n─────────────────────────────────────────────────────────────\n   
         - `Built model's Methods at Layer 1` (public API) to use registred fitter with:
             - help():       provides guidelines about parameters and usage of fitter
             - build():      executes `_build()` defined in fitter and creates internal `self.model` of ChosenFitter
             - fit():        default executes self.model.fit(...)       | or custom defined _fit()
             - process():    default executes self.model.process(...)   | or custom defined _process()
             - update():     default executes self.model.update(...)    | or custom defined _update()
-            - transform():  default executes self.model.transform(...) | or custom defined _transform()
-
+            - transform():  default executes self.model.transform(...) | or custom defined _transform()        
+            
         - `Built model's Custom Methods at Layer 1` defined directly in Fitter (goes to Layer 1 directly), e.g.:
             - get_result(): define if custom result of self.model is required → direct link to property `result`
             - get_extra():  define if custom extras (any custom output) from self.model is required
 
-        \n─────────────────────────────────────────────────────────────\n
+        \n─────────────────────────────────────────────────────────────\n   
         - `Built model's standard properties at Layer 1`:
             - model:     provides built internal self.model once .build() is executed → mutable state given fit() etc.
             - estimator: provides built internal self.estimator once .build() is executed → non-mutable state, i.e. orig self.model
             - params:    provides default or built params of Fitter
-            - `result`:  default provides built model | or returns custom `get_result() if defined in Fitter`
+            - `result`:  default provides built model | or returns custom `get_result() if defined in Fitter`  
         """
         _Verify.new_name(self.MODEL, name)
 
@@ -1332,7 +1332,7 @@ class FitRegOpt(metaclass=_FitOptRepr):
 
             >>> FitRegistry(MODEL).get(name).build(params=params, config=config)
             >>> FitRegistry(MODEL).get(name, config).build(params=params)
-
+            
             >>> REGISTRY.build(MODEL, name, params=params, config=config)
             >>> REGISTRY.get(MODEL, name, config).build(params=params)
 

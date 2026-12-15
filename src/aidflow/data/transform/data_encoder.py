@@ -376,7 +376,7 @@ class DataEncoder(Processor, ModelBase):
 
     What It Does
     ------------
-    1. **Standardize**: Apply the trained feature cleaner
+    1. **Standardize**: Apply the trained feature cleaner 
        to raw data - ensures native dtypes and identical
        column structure across train-test samples.
     2. **WOE encode**: Transform all features to WOE

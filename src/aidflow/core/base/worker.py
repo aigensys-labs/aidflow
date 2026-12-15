@@ -181,7 +181,7 @@ class WorkerContract:
 
     **(B) fitted + direct** (extended):
     - Standard route - worker result is bound to fitted property.
-    - Extra route - worker result is bound directly on the worker.
+    - Extra route - worker result is bound directly on the worker.    
     - Extended design expects tuple → multiple links provided.
 
     >>> DatasetBinding(
@@ -202,7 +202,7 @@ class WorkerContract:
         - obj = [self.fe_cleaner, self.fe_stabilizer]
         - links = { 'features.num.dropped.stable': ['vars_num', 'vars_dropped'] }
 
-        1. Subset of vars_dropped in obj_1 (self.fe_stabilizer) given vars_num
+        1. Subset of vars_dropped in obj_1 (self.fe_stabilizer) given vars_num 
         (from obj_0 fe_cleaner) is created → [x for x in vars_dropped if x in vars_num]
         2. features.num.dropped.stable is added to dataset with value of created subset
 
@@ -211,7 +211,7 @@ class WorkerContract:
     ... DatasetBinding(subset = (AIGFLOW.Data.fe_cleaner, {
     ...     'features.num.dropped.stable.dist' : [source.num_features, self._result.dropped],
     ...     'features.cat.dropped.stable.dist' : [source.cat_features, self._result.dropped],
-    ... })
+    ... }) 
 
     Extended design expects tuple[str, tuple] to set multiple subsets from different sources:
     >>> source1 = Dataclass.schema(FeStabilizerResult)
@@ -225,7 +225,7 @@ class WorkerContract:
     ...     'features.ixn.stable.target'  : [source2.features, self._result.features.org],
     ...     'features.ixn.dropped.stable' : [source2.features, self._result.dropped.org],
     ...   })
-    ... )
+    ... )    
     """
 
     defaults: ModelInput | ModelEnvelope
@@ -422,7 +422,7 @@ class WorkerBase(Generic[ModelResultT]):
         WorkerContract
             Declarative contract describing data inflow, outflow,
             and verification for this worker step.
-
+            
         Notes
         -----
         This method is called once per execution (`__call__`).
@@ -1025,7 +1025,7 @@ class WorkerPhaseBase:
         - `ctx.setup`: Global pipeline parameters.
         - `ctx.datasets`: Data-oriented structure of worker outputs.
         - `ctx.workers`: WorkersContext for IO management.
-        - `ctx.registry`: ModelRegistry for fitter lookup.
+        - `ctx.registry`: ModelRegistry for fitter lookup.                    
 
     Design Notes
     ------------
@@ -1040,7 +1040,7 @@ class WorkerPhaseBase:
 
     Init
     ----
-    >>> def __init__(self, ctx: ProjectContextProtocol):
+    >>> def __init__(self, ctx: ProjectContextProtocol):        
     ... self.ctx  = ctx
     ... self.sets = ctx.datasets
     """

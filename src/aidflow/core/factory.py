@@ -890,7 +890,7 @@ class Dataclass:
         - update_specs = {}
 
         Usage 1 - without any kwargs
-        --------
+        --------        
         >>> @Dataclass.base
             class MyParams
 
@@ -899,14 +899,14 @@ class Dataclass:
             class MyParams(DictDataclass)
 
         Usage 2 - with up to 2 kwargs
-        --------
+        --------        
         base  : base class for the param class
         specs : for dataclass(**specs)
 
         >>> @Dataclass.base(base=BaseClass, specs=dict(...))
             class MyParams
 
-        it would be same as defining param class as:
+        it would be same as defining param class as:        
         >>> @dataclass(**specs)
             class MyParams(BaseClass)
         """
@@ -933,7 +933,7 @@ class Dataclass:
         Decorator for Workers accepting Dataclass params base design → auto verification.
 
         Usage 1 - without any kwargs
-        --------
+        --------        
         >>> @verify
             class Worker
 
@@ -941,13 +941,13 @@ class Dataclass:
         >>> class Worker(DataclassParams)
 
         Usage 2 - with 1 kwarg
-        --------
+        --------        
         base  : base class for the worker params check class
 
         >>> @verify(base=BaseClass)
             class Worker
 
-        it would be same as defining param class as:
+        it would be same as defining param class as:        
         >>> class Worker(BaseClass)
         """
         wrap: Callable[[T], T] = _DataclassSpecs.apply(base)

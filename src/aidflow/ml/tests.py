@@ -296,9 +296,9 @@ class TestSampleDiff:
 
         >>>
         -----------------
-        |Bins|Mean|Count|
+        |Bins|Mean|Count| 
         -----------------
-        | B1 | 0.1| 520 |
+        | B1 | 0.1| 520 | 
         | B2 | 0.2| 800 |
         | .. | .. | ..  |
         -----------------
@@ -310,7 +310,7 @@ class TestSampleDiff:
 
         Returns
         -------
-        data (pDF) : welch t-test result with cols
+        data (pDF) : welch t-test result with cols 
         ['significant', 'mean', 'std', 'd.f.', 'test_value', 't_value']
         ▼
         'significant' : True|False - True → means are stat. diff. | False otherwise

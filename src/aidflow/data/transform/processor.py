@@ -474,8 +474,8 @@ class DataEncoderProcessor(FitterModelBase[Fitter]):
     **Single source of truth**: The same trained adapters are applied
     to both train and test, eliminating encoding-related leakage.
 
-    **Dtype safety**: Input dtypes are verified against the trained
-    schema to catch silent mismatches. Trained feature cleaner
+    **Dtype safety**: Input dtypes are verified against the trained 
+    schema to catch silent mismatches. Trained feature cleaner 
     normalizes dtypes when any mismatch is present.
 
     **Native dtypes output**: Arrow-backed dtypes are converted to

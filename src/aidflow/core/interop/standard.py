@@ -213,11 +213,14 @@ class DataStandard:
             return data
 
         end_t = pd.Timestamp.now().normalize()
-        dummy = (
+        dummy = pSe(
             pd.date_range(end=end_t, periods=len(data), freq="min")
             .to_period("h")
             .astype(str)
         )
+
+        if isinstance(data, pDF):
+            dummy.index = data.index
 
         return cls._add_column(data, aig_time, dummy, 0)
 
@@ -523,7 +526,7 @@ class TypeStandard(DataStandard):
     @staticmethod
     def get_dtypes_cat(data: pDF) -> pSe:
         """
-        Returns stable version of data.dtypes[data.dtypes.isin('category')];
+        Returns stable version of data.dtypes[data.dtypes.isin('category')]; 
         avoding pd hash mismatch behavior.
 
         Reasoning example
@@ -536,7 +539,7 @@ class TypeStandard(DataStandard):
         ... len(cat) == len(dt)
         ... [output]: False
 
-        Even when all vars are 'category' dtype, likely isin result will be a few columns.
+        Even when all vars are 'category' dtype, likely isin result will be a few columns.        
         """
         return pSe(
             {x: d for x, d in data.dtypes.items() if isinstance(d, pd.CategoricalDtype)}

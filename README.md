@@ -34,7 +34,7 @@ In regulated environments — **Fintech, Banking, Insurance** — that's a liabi
 
 AIDflow treats every model as an **auditable legal artifact**. It automates the pipeline mechanics while keeping a human in control of every decision: feature selection, binning strategy, model choice, champion deployment. Full transparency, full traceability, full reproducibility.
 
-It is also an **AI-orchestrable endpoint** — an endpoint that lets LLM agents drive the full pipeline (genesis → training → champion) and return a deployable, regulatory-grade scorecard without human intervention.
+It is also **orchestrable end-to-end** by an LLM agent or a CI job — one line triggers the full pipeline (genesis → training → champion) and returns a deployable scorecard. This isn't the default. It's what the locked states ***earn***: once an R&D team trusts the framework enough to let it run unattended, the same structural guarantees that protect a human operator protect an automated one.
 
 **If your scoring model must survive a committee review, AIDflow is your development environment.**
 

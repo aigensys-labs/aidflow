@@ -36,21 +36,21 @@ class Stats:
             The source list of elements to combine.
         length : int
             The desired length of each combination.
-
+            
         Returns
         -------
         list of list
             A list containing all possible combinations as sub-lists.
             Returns `[[]]` if length is 0, or `[]` if X is empty.
-
+            
         Example
         -------
         >>> Stats.combination(['A', 'B', 'C', 'D'], 2)
-        [['A', 'B'],
-         ['A', 'C'],
-         ['A', 'D'],
-         ['B', 'C'],
-         ['B', 'D'],
+        [['A', 'B'], 
+         ['A', 'C'], 
+         ['A', 'D'], 
+         ['B', 'C'], 
+         ['B', 'D'], 
          ['C', 'D']]
         """
         if length == 0:
@@ -70,19 +70,19 @@ class Stats:
         """
         Recursively generates all permutations of a list.
 
-        Order matters in permutations, and every element is used exactly once
+        Order matters in permutations, and every element is used exactly once 
         in each permutation. The total number of results is N! (N factorial).
 
         Parameters
         ----------
         X : list
             The list of elements to permute.
-
+            
         Returns
         -------
         list of list
             A list containing all possible permutations as sub-lists.
-
+            
         Example
         -------
         >>> Stats.permutation(['A', 'B', 'C'])
@@ -108,22 +108,22 @@ class Stats:
         """
         Compute the Cartesian product of multiple lists recursively.
 
-        This is a custom implementation equivalent to `itertools.product`,
-        returning the result as a list of lists. It iterates through every
-        element of the first list and combines it with every result from the
+        This is a custom implementation equivalent to `itertools.product`, 
+        returning the result as a list of lists. It iterates through every 
+        element of the first list and combines it with every result from the 
         product of the remaining lists.
 
         Parameters
         ----------
         lists : list of list
             A list where each element is a list of items to combine.
-
+            
         Returns
         -------
         list of list
-            A list containing all possible combinations (Cartesian product)
+            A list containing all possible combinations (Cartesian product) 
             as sub-lists. Returns an empty list if `lists` is empty.
-
+            
         Example
         -------
         >>> Stats.product([['A', 'B', 'C'], [1, 2]])

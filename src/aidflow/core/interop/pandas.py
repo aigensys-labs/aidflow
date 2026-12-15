@@ -156,7 +156,7 @@ class GetValue:
         to_raise: bool = True,
     ):
         """
-        Helper to get one value(s) only from df → mainly for checks.
+        Helper to get one value(s) only from df → mainly for checks. 
         `Otherwise use instance of GetValue to obtain fast look-up by caching.`
 
         Instance use case leveraging performance boost:
@@ -164,8 +164,8 @@ class GetValue:
         >>> for x in values_of_X:
         >>>     value_of_col_at_x = get_fast(x, of_col)
 
-        Applied logic
-        -------------
+        Applied logic   
+        -------------         
         a : Scalar → df.set_index(at_x).at[x, of_col]  → `of_col >> str  >> at_x has unique values only >> 10-100x boost`.
         b : Vector → df.set_index(at_x).loc[x, of_col] → `of_col >> list >> at_x has unique values only >> 2-5x boost`.
         c : Vector | Matrix → df.loc[df[at_x]==x, of_col] → `NON-unique values in at_x` with standard performance.
@@ -176,15 +176,15 @@ class GetValue:
         at_x :      Column which serves the row condition as at_x==x.
         x :         Value for a row condition as at_x == x.
         of_col :    Column(s) which value(s) is returned.
-        to_raise :  True → raise when non-unique at_x==x is present
-                    thus different type would be returned
+        to_raise :  True → raise when non-unique at_x==x is present 
+                    thus different type would be returned 
                     → Series instead of Scalar Value | DataFrame instead of Series.
 
         Returns
         -------
         a : of_col is str → `Scalar Value` of of_col from row at_x==x.
         b : of_col is a list of cols → `Vector of Values` (pd.Series).
-        c : `Vector (of_col is str) | Matrix (pd.DataFrame - of_col as list)` if
+        c : `Vector (of_col is str) | Matrix (pd.DataFrame - of_col as list)` if 
             `non-unique at_x==x occurs <<>> and  to_raise=False`.
 
         Examples
@@ -266,35 +266,35 @@ class GetValue:
 
         Usage
         -----
-        The decorator applies as:
+        The decorator applies as: 
         >>> @Pd.GetValue.at_x_of_col(at_x:str, of_col <optional>)
         >>> def(df: pDF, x: str, of_col <optional>):
         >>>     ...
 
-        Return logic
-        -------------
-        a : Scalar → df.set_index(at_x).at[x, of_col]
+        Return logic   
+        -------------         
+        a : Scalar → df.set_index(at_x).at[x, of_col]  
             → `of_col >> str  >> at_x has unique values only >> 10-100x boost`.
 
-        b : Vector → df.set_index(at_x).loc[x, of_col]
+        b : Vector → df.set_index(at_x).loc[x, of_col] 
             → `of_col >> list >> at_x has unique values only >> 2-5x boost`.
-
-        c : Vector | Matrix → df.loc[df[at_x]==x, of_col]
+            
+        c : Vector | Matrix → df.loc[df[at_x]==x, of_col] 
             → `NON-unique values in at_x` with standard performance.
 
         Parameters
         ----------
         at_x :      Column which serves the row condition as at_x==x.
         of_col :    Column(s) which value(s) is returned.
-        to_raise :  True → raise when non-unique at_x==x is present
-                    thus different type would be returned
+        to_raise :  True → raise when non-unique at_x==x is present 
+                    thus different type would be returned 
                     → Series instead of Scalar Value | DataFrame instead of Series.
 
         Returns
         -------
         a : of_col is str → `Scalar Value` of of_col from row at_x==x.
         b : of_col is a list of cols → `Vector of Values` (pd.Series).
-        c : `Vector (of_col is str) | Matrix (pd.DataFrame - of_col as list)` if
+        c : `Vector (of_col is str) | Matrix (pd.DataFrame - of_col as list)` if 
             `non-unique at_x==x occurs <<>> and  to_raise=False`.
         """
         _of_col = of_col

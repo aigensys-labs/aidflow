@@ -45,10 +45,10 @@ class FittedOffload:
 
     Example:
         >>> offloader = FittedOffload(setup.project_signature)
-        >>>
+        >>> 
         >>> # Free RAM for a single step after inspecting its results:
         >>> offloader.offload_to_disk('AIGFLOW.Data.fe_cleaner')
-        >>>
+        >>> 
         >>> # Free RAM for all data-phase steps:
         >>> offloader.offload_to_disk([
         ...     'AIGFLOW.Data.loader',

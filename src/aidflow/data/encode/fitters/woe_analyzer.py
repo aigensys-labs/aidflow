@@ -525,7 +525,7 @@ class WoeStabilityAnalyzer(FitterModelBase[Fitter]):
     ...     time_unit='week',
     ... )
     >>> stab.fit(train_data, test_data, features=woe_features)
-    >>> stable_features = stab.transform(data)
+    >>> stable_features = stab.transform(data) 
     >>> stable_features.columns  # Only time-stable WOE features
     """
 

@@ -1715,7 +1715,7 @@ class WoeTransformer(FitterModelBase[Fitter]):
     >>> woe.fit(data, num_features=['revenue_W', 'tenure_W'],
     ...         cat_features=['segment_W'])
     >>> encoded = woe.transform(data_new)
-    >>> encoded.columns  # ['revenue_W', 'revenue_WOE', ...]
+    >>> encoded.columns  # ['revenue_W', 'revenue_WOE', ...] 
     """
 
     _strategy: str = None

@@ -682,7 +682,7 @@ class BinaryGLM(FitterModelBase[Fitter]):
     >>> from aidflow.fitters import SparseBinaryGLM
     >>> model = SparseBinaryGLM(target='is_churn', alpha=0.05)
     >>> model.fit(data_woe)
-    >>> probs = model.predict_proba(data_new)
+    >>> probs = model.predict_proba(data_new) 
     >>> model.get_ordered_fes()  # ['tenure_WOE', 'revenue_WOE', ...]
     """
 
@@ -967,7 +967,7 @@ class PLSBinaryGLM(BinaryGLM):
     >>> from aidflow.fitters import PLSBinaryGLM
     >>> model = PLSBinaryGLM(target='is_churn')
     >>> model.fit(data_woe)
-    >>> model.predict_proba(new_data)
+    >>> model.predict_proba(new_data) 
     """
 
     _solver = LS.P

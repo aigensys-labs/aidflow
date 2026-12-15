@@ -605,7 +605,7 @@ class FeatureStabilizer(Processor, ModelBase):
     >>> result.features      # Stable features
     >>> result.num_features  # Stable numeric
     >>> result.cat_features  # Stable categorical
-    >>> result.dropped       # Unstable + unassessable
+    >>> result.dropped       # Unstable + unassessable    
     """
 
     def _save(self, save_path) -> None:

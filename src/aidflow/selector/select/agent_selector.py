@@ -517,7 +517,7 @@ class AgentSelector(Processor, ModelBase):
     >>> selector.fit(AgentSelectorInput(
     ...     data = oot_data,
     ...     predictor = champion_worker
-    ... ))
+    ... ))    
     >>> selector.fitted     # View to model result
     >>> selector.stats      # View to model stats
     >>>

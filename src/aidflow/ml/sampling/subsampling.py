@@ -176,7 +176,7 @@ class SubsamplingSpec:
         reproducible. The intercept shift is deterministic and can be
         back-calculated: `intercept_original = intercept_balanced - log(prior/0.5)`.
         This satisfies SR 11-7 requirements for model interpretability
-        and validation traceability.
+        and validation traceability.        
         """
         o, c = X.shape
         s = np.clip(o / c, max=n_p) * c
@@ -236,7 +236,7 @@ class SubsamplingSpec:
         majority-class noise. This prevents implicit discrimination
         against customer segments that are underrepresented in the
         default population. The approach is documented and reproducible,
-        satisfying ECB Model Risk Management guidelines.
+        satisfying ECB Model Risk Management guidelines.        
         """
         gs = sample_size or self.GS  # max obs per training
         t = self.y.mean()  # target rate
@@ -265,7 +265,7 @@ class SubsamplingSpec:
 
         - The feature set is already reduced (post-selection), so
         per-feature statistics are computed on fewer columns.
-        - Iterative sensitivity and pruning benefits from faster
+        - Iterative sensitivity and pruning benefits from faster 
         computation at each cycle without loosing diagnostic
         robustness.
 
@@ -274,7 +274,7 @@ class SubsamplingSpec:
         - **GBM (PS = 200,000)**: SHAP values require sufficient
         tree traversals for stable attribution. At 200K observations,
         the variance of SHAP estimates per feature is negligible
-        relative to the signal.
+        relative to the signal. 
 
         - **GLM (PS = 100,000)**: The GLM link function has
         well-understood asymptotic properties — coefficient variance
@@ -321,7 +321,7 @@ class SubsamplingSpec:
         scalar factor in the False Positive Rate formula:
 
             FPR(t) = FP(t) / N_0
-
+            
         Because FPR(t) and TPR(t) remain invariant across all
         decision thresholds t, the ROC curve coordinates and the
         resulting Gini coefficient are asymptotically invariant
@@ -387,12 +387,12 @@ class SubsamplingSpec:
 
         - Lundberg, S. & Lee, S. (2017). "A Unified Approach to
             Interpreting Model Predictions." NeurIPS. (SHAP stability)
-        - Firth, D. (1993). "Bias reduction of maximum likelihood estimates."
+        - Firth, D. (1993). "Bias reduction of maximum likelihood estimates." 
             Biometrika, 27-38. (GLM invariance)
         - Harrel, D. (2015). "Regression Modeling Strategies," 2nd ed.
             (n/p ratio guidelines)
         - Breiman, L. (2001). "Random Forests." Machine Learning.
-            (Permutation importance)
+            (Permutation importance)        
         """
         n = self.PS or sample_size
         if is_gbm:
@@ -459,7 +459,7 @@ class SubsamplingSpec:
         Preserving the original target rate ensures that the WOE
         profile accurately reflects the true customer population,
         satisfying GDPR Article 22 (transparency) and EU AI Act
-        Article 10 (data governance) requirements.
+        Article 10 (data governance) requirements.      
         """
         t = self.y.mean()  # target rate
         s = t * np.exp(-4)  # extreme bin separation WOE ~ 4
@@ -529,7 +529,7 @@ class Subsampling:
     random_state (int): Random seed for reproducible sampling.
         Default is 42. **Must be logged** in model metadata for
         regulatory audit (SR 11-7, EU AI Act Article 10).
-
+            
     Key Properties
     --------------
     - **Stratified**: Sampling is always performed with stratification on
@@ -660,7 +660,7 @@ class Subsampling:
         The balanced sample is statistically equivalent to the original
         for coefficient estimation. The intercept can be back-calculated
         using: `β₀_original = β₀_balanced - ln(prior_ratio / 0.5)`.
-        This transformation must be documented in the model report.
+        This transformation must be documented in the model report.        
         """
         n, r = self.spec.get_glm_spec(self.X, n_p)
         n = sample_size or n
@@ -684,7 +684,7 @@ class Subsampling:
 
         Returns
         -------
-        tuple[pDF, pSe]:
+        tuple[pDF, pSe]: 
             The subsampled (X, y) pair for GBM training.
 
         Example
@@ -694,7 +694,7 @@ class Subsampling:
         >>> X_gbm, y_gbm = sub.gbm()
         >>>
         >>> # Override: smaller sample for rapid iteration
-        >>> X_gbm, y_gbm = sub.gbm(sample_size=200_000)
+        >>> X_gbm, y_gbm = sub.gbm(sample_size=200_000)            
 
         **Regulatory Note:**
 
@@ -703,7 +703,7 @@ class Subsampling:
         This prevents implicit bias against customer segments that
         are underrepresented in the default population. The rationale
         must be documented in the model validation report per
-        ECB Model Risk Management guidelines.
+        ECB Model Risk Management guidelines.        
         """
         n, r = self.spec.get_gbm_spec(sample_size)
         return self.sampling(n, r)
@@ -797,7 +797,7 @@ class Subsampling:
 
         Returns
         -------
-        tuple[pDF, pSe]:
+        tuple[pDF, pSe]: 
             The subsampled (X, y) pair for WOE encoding.
 
         Example
@@ -815,7 +815,7 @@ class Subsampling:
         credit scorecards. The bin structure and WOE values must be
         stable, reproducible, and defensible in regulatory review.
         Preserving the natural target rate ensures the WOE profile
-        accurately reflects the true customer population.
+        accurately reflects the true customer population.        
         """
         n, r = self.spec.get_woe_spec()
         n = sample_size or n
@@ -845,7 +845,7 @@ class Subsampling:
 
         Returns
         -------
-        tuple[pDF, pSe]:
+        tuple[pDF, pSe]: 
             The subsampled (X, y) pair for univariate analysis.
 
         Example
@@ -863,7 +863,7 @@ class Subsampling:
         monitoring and validation. The fixed sample size ensures
         consistency across validation cycles and model comparisons.
         The balanced target rate simplifies interpretation and
-        reporting to stakeholders and regulators.
+        reporting to stakeholders and regulators.        
         """
         n, r = self.spec.get_univar_spec()
         n = sample_size or n

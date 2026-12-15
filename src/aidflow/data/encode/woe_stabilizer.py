@@ -751,7 +751,7 @@ class WoeStabilizer(Processor, ModelBase):
     >>>
     >>> # Fit WOE encoding on all encoded features
     >>> stabilizer.fit(WoeStabilizerInput(
-    ...     train_set = train_data,
+    ...     train_set = train_data, 
     ...     test_set  = test_data
     ... ))
     >>>
