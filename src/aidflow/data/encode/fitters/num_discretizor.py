@@ -144,7 +144,7 @@ class FitParamsCfg:
 
     target: str
     discrete: int = 10
-    verbose: bool | Verbosity = True
+    verbose: bool | int | Verbosity = True
 
 
 @Dataclass.base
@@ -218,14 +218,14 @@ class WorkerResult:
         The data after binning and min-bin-share grouping.
     original : pDF
         The original data (pre-encoding) for comparison.
-    stats : pDF | None
+    stats : pDF | str | None
         Bin search diagnostics (per-candidate-bin performance).
     """
 
     encoding: pDF  # Encoding Join
     encoded: pDF  # Encoded
     original: pDF  # Original
-    stats: pDF | None = None  # Encoding Stats
+    stats: pDF | str | None = None  # Encoding Stats
 
 
 # ─────────────────────────────────────────────────────────────────────────────────────────────────

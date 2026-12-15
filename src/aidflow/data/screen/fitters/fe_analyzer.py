@@ -711,7 +711,7 @@ class TAParamsCfg:
     """TimeAnalysis params input design."""
 
     time_var: str = "AIG_YY_MM"
-    verbose: bool | Verbosity = True
+    verbose: bool | int | Verbosity = True
 
 
 @Dataclass.base

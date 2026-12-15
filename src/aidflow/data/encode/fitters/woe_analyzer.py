@@ -131,7 +131,7 @@ class FitParamsCfg:
     time_var: str
     time_unit: Literal["week", "day", None] = None
     max_time_units: int = None
-    verbose: bool | Verbosity = True
+    verbose: bool | int | Verbosity = True
 
 
 @Dataclass.base

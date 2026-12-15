@@ -182,7 +182,7 @@ class FitParamsCfg:
     target: str
     val_size: float = 0.33
     random_state: int = 42
-    verbose: bool | Verbosity = True
+    verbose: bool | int | Verbosity = True
 
 
 @Dataclass.base
@@ -247,13 +247,13 @@ class WorkerResult:
     ----------
     encoding : Rule
         The interaction rule (condition + features).
-    stats : pDF | None
+    stats : RuleStats | None
         Full rule statistics (population share, target rate,
         supporting trees, etc.).
     """
 
     encoding: Rule
-    stats: None | pDF = None
+    stats: RuleStats | None = None
 
 
 # ─────────────────────────────────────────────────────────────────────────────────────────────────

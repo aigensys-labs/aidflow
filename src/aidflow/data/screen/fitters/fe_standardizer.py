@@ -149,7 +149,7 @@ class FitParamsCfg:
     time_format: str
     new_time_var: str
     flow_vars: list
-    verbose: bool | Verbosity = True
+    verbose: bool | int | Verbosity = True
 
 
 @Dataclass.base

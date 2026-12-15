@@ -181,7 +181,7 @@ class FitParamsCfg:
     """
 
     target: str
-    verbose: bool | Verbosity = True
+    verbose: bool | int | Verbosity = True
 
 
 @Dataclass.base
@@ -248,14 +248,14 @@ class WorkerResult:
         The pruned bin table with WOE values (final representation).
     original : pDF
         The original (unpruned) bin table with WOE values (for comparison).
-    stats : pDF | None
+    stats : pDF | dict | None
         Search diagnostics (merge sequence with Gini/p-values).
     """
 
     encoding: pDF
     encoded: pDF
     original: pDF
-    stats: pDF | None = None
+    stats: pDF | dict | None = None
 
 
 # ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
@@ -410,7 +410,7 @@ class WorkerUtils:
     # ─────────────────────────────────────────────────────────────────────────────────────────────
 
     @staticmethod
-    def data_encode(var: VarData, stats: pDF | None = None) -> WorkerResult:
+    def data_encode(var: VarData, stats: pDF | dict | None = None) -> WorkerResult:
         """
         Finalize WOE encoding and produce the result package.
 

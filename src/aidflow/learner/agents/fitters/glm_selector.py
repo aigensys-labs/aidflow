@@ -163,7 +163,7 @@ class FitParamsCfg:
     val_size: float = 0.33
     n_permutations: int = 3
     random_state: int = 42
-    verbose: bool | Verbosity = True
+    verbose: bool | int | Verbosity = True
 
 
 @Dataclass.base

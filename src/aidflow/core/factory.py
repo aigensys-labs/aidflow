@@ -37,6 +37,7 @@ from ..deps.types import (
     Iterator,
     Iterable,
     Union,
+    UnionType,
     FuncType,
     MappingProxyType,
     get_origin,
@@ -102,9 +103,28 @@ class DictDataclass(Mapping):
         origin = get_origin(expected_type)
         args = get_args(expected_type)
 
+        def _isinstance(value, t):
+            if t is Any:
+                return True  # Any accepts everything
+            origin_t = get_origin(t)
+            if origin_t is None:
+                if isinstance(t, type):
+                    return isinstance(value, t)  # plain class
+                return True  # fwd-ref string, TypeVar, etc. -> don't block
+            if origin_t is Literal:
+                return value in get_args(t)  # Literal['a','b'] -> membership check
+            return isinstance(
+                value, origin_t
+            )  # parameterized generic -> check its origin
+
         # Handle Union / Optional
-        if origin is Union:
-            if not any(arg is type(None) or isinstance(value, arg) for arg in args):
+        if origin in (Union, UnionType):
+            if not any(
+                (value is None and arg is type(None))
+                or _isinstance(value, arg)
+                or value is arg
+                for arg in args
+            ):
                 types_str = ", ".join(
                     a.__name__ if a is not type(None) else "None" for a in args
                 )
@@ -115,7 +135,7 @@ class DictDataclass(Mapping):
 
         # Handle base types
         if origin is None:
-            if not isinstance(value, expected_type):
+            if not (_isinstance(value, expected_type) or value is expected_type):
                 raise TypeError(
                     f"Field '{field_name}' must be {expected_type.__name__}, got {type(value).__name__}"
                 )

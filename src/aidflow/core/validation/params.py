@@ -12,7 +12,7 @@ from ...deps.types import FuncType, Callable, Any
 from ...display.rgb import RgbANSI
 from ..foundation import AigStop
 
-Value = int | float | str | dict | list | None
+Value = int | float | str | dict | list | tuple | None
 
 
 # ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬

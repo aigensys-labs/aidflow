@@ -122,7 +122,7 @@ class FitParamsCfg:
     """
 
     target: str
-    verbose: bool | Verbosity = True
+    verbose: bool | int | Verbosity = True
 
 
 @Dataclass.base
