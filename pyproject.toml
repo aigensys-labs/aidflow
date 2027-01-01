@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aidflow"
-version = "3.1.1"
+version = "3.2.0"
 description = "Automated Interactive Development Framework | Scorecard DEV"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -59,6 +59,8 @@ dependencies = [
     "optuna-integration[lightgbm,xgboost]",
     # artifact io base
     "mgzip >= 0.2.5",
+    # io hashing
+    "blake3 >= 1.0.12",
     # compute progress
     "tqdm >= 4.7",
     "p_tqdm >= 1.4",

@@ -51,7 +51,7 @@ Requires the following stages to be completed:
 from ...deps.data import pa, pDF, pSe
 
 from ...core.parameters import AIGFLOW, PRM
-from ...core.registry import FitRegister, FitRegOpt, RegGet
+from ...core.registry import FitRegister, FitOptionsBase, RegGet
 from ...core.base import (
     FitterBase,
     TransformerBase,
@@ -107,7 +107,7 @@ class EncoderParamsMapping:
 # ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 
-class FitOptions(FitRegOpt):
+class FitOptions(FitOptionsBase):
     """
     Model-to-Fitter Registration Layer.
 

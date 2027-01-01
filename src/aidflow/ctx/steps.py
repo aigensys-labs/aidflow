@@ -39,7 +39,7 @@ from ..core.base import (
     ModelBase,
     ModelUIBase,
 )
-from ..core.factory import Dataclass
+from ..core.factory import Dataclass, DotDict
 from ..core.foundation import (
     AigParam,
     AigStop,
@@ -53,15 +53,11 @@ from ..display.rgb import RgbANSI
 # ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
 # STEP INPUT CONTEXT - PROVIDES STANDARDIZED INPUT TO ALL AIG STEPS FOR TRAINING
 # ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
-class LockedDict(dict):
+class LockedDict(DotDict):
     """
     A dictionary that enforces strict immutability when locked.
     Designed for atomic 'Write-and-Lock' operations.
     """
-
-    def __init__(self, data: dict = None, locked: bool = False):
-        super().__init__(data or {})
-        self._locked = locked
 
     @staticmethod
     def _warn(action: str = ""):
@@ -72,44 +68,6 @@ class LockedDict(dict):
             bold=False,
             red=False,
         )
-
-    def _check_lock(self, action: str):
-        if self._locked:
-            self._warn(action)
-
-    def __setitem__(self, key, value):
-        self._check_lock("modify")
-        super().__setitem__(key, value)
-
-    def __delitem__(self, key):
-        self._check_lock("delete")
-        super().__delitem__(key)
-
-    def pop(self, *args, **kwargs):
-        self._check_lock("pop")
-        return super().pop(*args, **kwargs)
-
-    def popitem(self):
-        self._check_lock("popitem")
-        return super().popitem()
-
-    def clear(self):
-        self._check_lock("clear")
-        super().clear()
-
-    def update(self, *args, **kwargs):
-        self._check_lock("update")
-        super().update(*args, **kwargs)
-
-    def setdefault(self, key, default=None):
-        self._check_lock("setdefault")
-        return super().setdefault(key, default)
-
-    def lock(self):
-        self._locked = True
-
-    def unlock(self):
-        self._locked = False
 
 
 # ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
@@ -322,7 +280,7 @@ class _WorkerIORegistry:
     # ─────────────────────────────────────────────────────────────────────────────────────────────
 
     def _register_inputs(
-        self, model: str, inputs: ModelInput, defaults: ModelInput
+        self, model: str, setup: Parameters, inputs: ModelInput, defaults: ModelInput
     ) -> None:
         """
         Registers a new input set for a specific model/step in the LockedDict.
@@ -339,6 +297,8 @@ class _WorkerIORegistry:
         ----------
         model : str
             The unique identifier or name of the step/model.
+        p_sig : str
+            The unique project signature identifier.
         inputs : WorkerInput
             Optional user data to store.
         defaults : WorkerInput
@@ -429,17 +389,17 @@ class StepsContext:
         The core Parameters instance providing global setup values.
     """
 
-    __slots__ = ("cfg_setup", "cfg_over", "__weakref__")
+    __slots__ = ("setup", "cfg_over", "__weakref__")
 
     _steps = _WorkerIOAccessor()
 
     def __init__(self, setup: Parameters):
-        self.cfg_setup = setup
+        self.setup = setup
         self.cfg_over = ModelConfigOverrides()
 
     def __getattr__(self, name: str):
         if name == STORAGE:
-            raise AttributeError
+            LockedDict._warn()
         return getattr(self._steps, name)
 
     def __repr__(self):
@@ -464,9 +424,7 @@ class StepsContext:
         kwargs: dict,
     ) -> ModelInput:
         flow_defaults = dict(fx_choice=fx_choice) | {
-            p: getattr(self.cfg_setup, p)
-            for p in self.cfg_over
-            if hasattr(self.cfg_setup, p)
+            p: getattr(self.setup, p) for p in self.cfg_over if hasattr(self.setup, p)
         }
         defaults_ = (
             self._keep_dynamic_inputs(defaults) | flow_defaults
@@ -524,7 +482,7 @@ class StepsContext:
             defaults = defaults.inputs
 
         inputs_ = self._create_inputs(fx_choice, inputs, defaults, params)
-        self._steps._register_inputs(model, inputs_, defaults)
+        self._steps._register_inputs(model, self.setup, inputs_, defaults)
 
         if envelope_cls is None:
             return inputs_
@@ -543,7 +501,7 @@ class StepsContext:
         model (str) : The unique identifier for the step or model.
         inputs (WorkerInput) : Optional user-provided input data.
         """
-        self._steps._register_inputs(model, inputs, inputs)
+        self._steps._register_inputs(model, self.setup, inputs, inputs)
 
     def register_outputs(
         self, model: str, worker: ModelUIBase | ModelBase, result: ModelResult = None

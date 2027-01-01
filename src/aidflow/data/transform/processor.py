@@ -32,7 +32,7 @@ train/test leakage from the encoding step and ensures the model
 sees consistent representations.
 """
 
-from ...deps.struct import dataclass
+from ...deps.structure import dataclass
 from ...deps.data import pa, pDF, pSe
 from ...deps.types import Callable
 

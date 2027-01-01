@@ -27,8 +27,8 @@ Key architectural roles provided by this module:
    rapid retrieval of fitted models and metadata without redundant OS lookups.
 """
 
-from ..deps.struct import dataclass
 from ..deps.common import Path
+from ..deps.structure import dataclass
 from ..storage.folder import Folder
 from .factory import DictClass
 from .foundation import AigModel

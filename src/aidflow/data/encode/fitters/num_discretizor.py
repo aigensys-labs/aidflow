@@ -41,7 +41,7 @@ Per feature:
 - A binary verdict (kept / dropped) with reason.
 """
 
-from ....deps.struct import dataclass
+from ....deps.structure import dataclass
 from ....deps.data import np, pDF, pSe
 from ....deps.types import Literal
 

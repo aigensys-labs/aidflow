@@ -59,7 +59,7 @@ from ...deps.common import wraps
 from ...deps.data import pDF
 
 from ...core.parameters import GEN, PRM, AIG, AIGFLOW
-from ...core.registry import FitRegister, FitRegOpt, DashRegister, RegGet
+from ...core.registry import FitRegister, FitOptionsBase, DashRegister, RegGet
 from ...core.base import (
     FIT,
     FitterBase,
@@ -122,7 +122,7 @@ class WoeParamsMapping:
 # ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 
-class FitOptions(FitRegOpt):
+class FitOptions(FitOptionsBase):
     """
     Model-to-Fitter Registration Layer.
 

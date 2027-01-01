@@ -64,7 +64,7 @@ from ...core.parameters import PRM, AIG, AIGFLOW, Parameters
 from ...core.registry import (
     ProjectModelRegistry,
     FitRegister,
-    FitRegOpt,
+    FitOptionsBase,
     DashRegister,
     RegGet,
 )
@@ -133,7 +133,7 @@ class TAParamsMapping:
 # ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 
-class FitOptions(FitRegOpt):
+class FitOptions(FitOptionsBase):
     """
     Model-to-Fitter Registration Layer.
 

@@ -176,7 +176,7 @@ class DataSets:
         node = self._get_node(root, state)
         return node.get(state[-1])
 
-    def set_lambda(
+    def _set_lambda(
         self,
         name: str,
         obj: object,
@@ -197,9 +197,9 @@ class DataSets:
         self._set_update_registry(model, links)
         for name, attr in links.items():
             if attr == "stats":
-                self.set_lambda(name, obj, attr, False)
+                self._set_lambda(name, obj, attr, False)
             else:
-                self.set_lambda(name, obj, attr, is_fitted)
+                self._set_lambda(name, obj, attr, is_fitted)
 
     def set_from_subset(
         self,

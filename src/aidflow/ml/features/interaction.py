@@ -11,7 +11,7 @@ a structured set of transparent interaction features.
 """
 
 from ...deps.common import ABC, abstractmethod
-from ...deps.struct import dataclass
+from ...deps.structure import dataclass
 from ...deps.data import np, pd, pDF, pSe
 from ...deps.ml.base import (
     BaseEstimator,

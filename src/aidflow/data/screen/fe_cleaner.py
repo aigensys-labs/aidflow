@@ -43,7 +43,7 @@ from ...deps.common import wraps
 from ...deps.data import pa, pDF, pSe
 
 from ...core.parameters import PRM, AIG, AIGFLOW
-from ...core.registry import FitRegister, FitRegOpt, DashRegister, RegGet
+from ...core.registry import FitRegister, FitOptionsBase, DashRegister, RegGet
 from ...core.base import (
     FitterBase,
     TransformerBase,
@@ -106,7 +106,7 @@ class CleanParamsMapping:
 # ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 
-class FitOptions(FitRegOpt):
+class FitOptions(FitOptionsBase):
     """
     Model-to-Fitter Registration Layer.
 

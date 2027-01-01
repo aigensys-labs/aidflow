@@ -46,7 +46,7 @@ from ...deps.data import pa, pDF, pSe
 
 from ...core.structure import SID, STRUCTURE
 from ...core.parameters import PRM, AIGFLOW, Parameters
-from ...core.registry import FitRegister, FitRegOpt, DashRegister, RegGet
+from ...core.registry import FitRegister, FitOptionsBase, DashRegister, RegGet
 from ...core.base import (
     FitterBase,
     TransformerBase,
@@ -93,7 +93,7 @@ class REG(DictClass):
 # ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
 # DATA → LOAD → MODEL DESIGN
 # ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
-class ImportOptions(FitRegOpt):
+class ImportOptions(FitOptionsBase):
     """Module Fit Options - Each Fitter is Auto Registered to the main REGISTRY."""
 
     @FREG.register(REG.AIG)

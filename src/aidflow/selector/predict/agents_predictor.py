@@ -55,7 +55,7 @@ Requires the following pipeline stages to be completed:
 from ...deps.data import pDF
 
 from ...core.parameters import AIGFLOW
-from ...core.registry import FitRegister, FitRegOpt, RegGet
+from ...core.registry import FitRegister, FitOptionsBase, RegGet
 from ...core.base import (
     FitterBase,
     TransformerBase,
@@ -113,7 +113,7 @@ class PredictorParamslDefault:
 # ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 
-class FitOptions(FitRegOpt):
+class FitOptions(FitOptionsBase):
     """
     Model-to-Fitter Registration Layer.
 

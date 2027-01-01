@@ -18,28 +18,23 @@ the `Mapping` interface, and custom metaclasses, it provides:
    `MappingDataclass` to ensure structural integrity across the execution flow.
 """
 
-from ..deps.common import ABCMeta, inspect, wraps, wrapt
-from ..deps.struct import (
-    Mapping,
-    dataclass,
-    is_dataclass,
-    field,
-    fields,
-    asdict,
-    MISSING,
+from ...deps.common import (
+    ABCMeta,
+    inspect,
+    wraps,
+    wrapt,
 )
-from ..deps.types import (
+from ...deps.structure import dataclass, is_dataclass, field, fields, asdict, MISSING
+from ...deps.types import (
     Any,
     Literal,
+    Mapping,
     Callable,
     TypeVar,
-    ClassVar,
     Iterator,
-    Iterable,
     Union,
     UnionType,
     FuncType,
-    MappingProxyType,
     get_origin,
     get_args,
     dataclass_transform,
@@ -52,7 +47,8 @@ P2 = TypeVar("P2", bound=type)
 
 
 class MemoryCell(wrapt.ObjectProxy):
-    """Transparent reference cell.
+    """
+    Transparent reference cell.
     All holders share the same Cell object = mem ref.
     """
 
@@ -1156,6 +1152,15 @@ class Dataclass:
         """Returns True if obj is a dataclass or an instance of a dataclass."""
         return is_dataclass(class_or_instance)
 
+    @staticmethod
+    def fields(class_or_instance) -> tuple:
+        """
+        Return a tuple describing the fields of this dataclass.
+        Accepts a dataclass or an instance of one. Tuple elements are of
+        type Field.
+        """
+        return fields(class_or_instance)
+
     @classmethod
     def set_by_type(
         cls,
@@ -1219,169 +1224,3 @@ class Dataclass:
 
         for i, x in enumerate(to_fill):
             object.__setattr__(instance, x, values[i])
-
-
-# ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
-
-
-class _MappingMeta(type):
-    """Metaclass to provide class-level dict-like behavior (including nested dicts)."""
-
-    def _helper_steps(cls) -> str:
-        return "► Keys to continue in the structure:\n" + "\n".join(cls.keys())
-
-    def __repr__(cls):
-        return cls._helper_steps()
-
-    def __new__(mcls, name, bases, namespace, **kw):
-        cls = super().__new__(mcls, name, bases, namespace)
-        cls._values = dict(getattr(cls, "_values", {}))
-        forbid_init = kw.get("forbid_init", True)
-        frozen = kw.get("frozen", True)
-        cls._forbid_init = forbid_init
-        cls._frozen = frozen
-        return cls
-
-    def __call__(cls, *args, **kwargs):
-        if getattr(cls, "_forbid_init", False):
-            raise TypeError(
-                f"{cls.__name__} is a static placeholder - dict-like with IDE support - and cannot be instantiated."
-            )
-        return super().__call__(*args, **kwargs)
-
-    def __setattr__(cls, name, value):
-        if not name.startswith("_"):
-            if getattr(cls, "_frozen", False):
-                raise TypeError(
-                    f"{cls.__name__} is frozen — cannot modify attribute '{name}'"
-                )
-            cls._values[name] = value
-        super().__setattr__(name, value)
-
-    def __setitem__(cls, key, value):
-        if getattr(cls, "_frozen", False):
-            raise TypeError(f"Cannot modify frozen DictClass: {cls.__name__}")
-        cls._values[key] = value
-        setattr(cls, key, value)
-
-    def __getitem__(cls: T, key: str) -> T | Any:
-        if isinstance(key, int):
-            return cls.keys()[key]  # tuple-like access
-        return cls._values[key]
-
-    def __len__(cls) -> int:
-        return len(cls._values)
-
-    def __iter__(cls) -> Iterator[str]:
-        return iter(cls._values)
-
-    def keys(cls) -> Iterable[str]:
-        return tuple(cls._values.keys())
-
-    def values(cls) -> Iterable[Any]:
-        return tuple(cls._values.values())
-
-    def items(cls) -> Iterable[tuple[str, Any]]:
-        return cls._values.items()
-
-    def get(cls, key: str, default=None):
-        return cls._values.get(key, default)
-
-    def list(cls) -> list[Any]:
-        """Returns list of values."""
-        return list(cls.values())
-
-    def key(cls) -> str:
-        """Returns the first key."""
-        return next(iter(cls.keys()))
-
-    def value(cls) -> Any:
-        """Returns the first value."""
-        return next(iter(cls.values()))
-
-    def item(cls) -> tuple[str, Any]:
-        """Returns the first item."""
-        return next(iter(cls.items()))
-
-    def to_dict(cls) -> dict[str, Any]:
-        """Return a shallow-copy `dict repr of the full structure`."""
-
-        def scan(d):
-            if not inspect.isclass(d) or not issubclass(d, DictClass):
-                return d
-            result = {}
-            for k, v in d.items():
-                result[k] = scan(v)
-            return result
-
-        return scan(cls)
-
-    def schema(cls: T) -> T:
-        """Helper to create dynamic class from the DictClass where param returns its name (key)."""
-        p = cls.keys()
-        return type(
-            f"dynamic_schema_of_{cls.__name__}",
-            (cls,),
-            dict(__cls__=cls) | dict(zip(p, p)),
-        )
-
-
-class DictClass(metaclass=_MappingMeta):
-    """Base for class-level mapping behavior. Supports nested DictClass as nested dicts."""
-
-    _values: ClassVar[dict[str, Any]] = {}
-    __order__: ClassVar[list[str]] = []
-
-    def __init_subclass__(cls, forbid_init=None, frozen=None, **kwargs):
-        super().__init_subclass__(**kwargs)
-
-        if forbid_init is None:
-            forbid_init = getattr(cls, "_forbid_init", True)
-        if frozen is None:
-            frozen = getattr(cls, "_frozen", True)
-
-        cls._forbid_init = forbid_init
-        cls._frozen = frozen
-
-        # Start from merged parent values (preserve parent ordering)
-        merged: dict[str, Any] = {}
-        for base in reversed(
-            cls.__mro__[1:]
-        ):  # from top-most base down to immediate parent
-            base_vals = getattr(base, "_values", None)
-            if isinstance(base_vals, dict):
-                # make shallow copy to avoid shared references
-                for k, v in base_vals.items():
-                    merged[k] = v.copy() if isinstance(v, dict) else v
-
-        # Collect this class's attributes in definition order
-        for name, attr in cls.__dict__.items():
-            if name.startswith("_"):
-                continue
-
-            # If the attribute is a nested DictClass subclass -> use its _values as nested dict
-            if isinstance(attr, type) and issubclass(attr, DictClass):
-                merged[name] = getattr(attr, "_values", {}).copy()
-                continue
-
-            # Skip callables (methods, functions) and descriptors
-            if callable(attr):
-                continue
-
-            # Regular class attribute -> include/override
-            merged[name] = attr
-
-        # Apply optional explicit ordering (__order__) if provided
-        order = getattr(cls, "__order__", None) or []
-        if order:
-            ordered = {}
-            for k in order:
-                if k in merged:
-                    ordered[k] = merged[k]
-            # append any remaining keys in their insertion/collection order
-            for k, v in merged.items():
-                if k not in ordered:
-                    ordered[k] = v
-            merged = ordered
-
-        cls._values = MappingProxyType(merged) if frozen else merged

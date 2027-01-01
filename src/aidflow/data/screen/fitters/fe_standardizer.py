@@ -27,7 +27,7 @@ Design Principles
 """
 
 from ....deps.data import np, pDF, pSe
-from ....deps.struct import dataclass
+from ....deps.structure import dataclass
 from ....deps.display import display
 from ....deps.types import Callable
 

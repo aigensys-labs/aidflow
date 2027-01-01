@@ -26,8 +26,8 @@ Key resource management capabilities:
 """
 
 from ..deps.common import os, sys, gc, psutil, tracemalloc
+from ..deps.structure import dataclass, field
 from ..deps.data import pa, np, pDF, pSe
-from ..deps.struct import dataclass, field
 from ..deps.display import wg
 from ..deps.types import Optional
 

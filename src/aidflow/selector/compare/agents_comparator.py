@@ -81,7 +81,7 @@ from ...deps.common import wraps
 from ...deps.data import pDF
 
 from ...core.parameters import PRM, AIGFLOW
-from ...core.registry import FitRegister, FitRegOpt, DashRegister, RegGet
+from ...core.registry import FitRegister, FitOptionsBase, DashRegister, RegGet
 from ...core.base import (
     FitterBase,
     TransformerBase,
@@ -145,7 +145,7 @@ class ComparatorParamsMapping:
 # ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 
-class FitOptions(FitRegOpt):
+class FitOptions(FitOptionsBase):
     """
     Model-to-Fitter Registration Layer.
 

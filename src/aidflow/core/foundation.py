@@ -9,7 +9,7 @@ high-level API remains clean while maintaining strict technical rigor.
 """
 
 from ..deps.common import inspect, logging, datetime, copy, Path, wraps
-from ..deps.struct import (
+from ..deps.structure import (
     is_dataclass,
     asdict,
 )

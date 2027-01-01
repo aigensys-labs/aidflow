@@ -27,18 +27,19 @@ By decoupling the value from its definition, AIDflow ensures that pipeline
 configurations are immutable in their schema but dynamic in their application.
 """
 
-from ..deps.struct import dataclass
+from ..deps.structure import dataclass
 
 from ..storage.folder import Folder
 from ..storage.file import BaseIO, FileIO
 
 from ..display.verbosity import Verbosity
 
-from .structure import SID, STRUCTURE, ProjectStructure, AIGFLOW, AIG_links
+from .structure import SID, STRUCTURE, ProjectStructure, AIGFLOW, AIGMODELS, AIG_links
 from .factory import DictClass, Dataclass
 from .foundation import AigParam
 from .interop import Dict
 from .validation.params import Value, ParamsValidator
+from .hashing import ObjectHasher
 from .logging import Logger, LogSignature
 
 
@@ -716,6 +717,14 @@ class PRM(DictClass):
             _desc="Persist logging to the project output",
             _tip="Set to 1 (True) to persist logging to the project output folder. Note that logging is independent of verbosity level and save state.",
         )
+        hashing = ParamBase(
+            _prm="hashing",
+            _kind=(int, bool),
+            _val=ParamVal.num(val=1, mini=0, maxi=1, step=1),
+            _name="Hash Inputs",
+            _desc="Persist hashing lineage of models inputs in the model signature",
+            _tip="Set to 1 (True) to persist lineage hashing of models inputs in each model signature. Note that producing hash signature for large input data (mil. of obs) might take seconds instead of expected ms.",
+        )
         offload = ParamBase(
             _prm="offload",
             _kind=(int, bool),
@@ -993,6 +1002,10 @@ class Parameters:
         Set to 1 (True) to persist logging during training to the project output folder "run.log"; 
         independent of verbosity level and save state.
 
+    hashing : bool | int = 1
+        Set to 1 (True) to persist lineage hashing of models inputs in each model signature. 
+        Note that producing hash signature for large input data (mil. of obs) might take seconds instead of expected ms.
+
     offload : bool | int = 0
         Offloads relay-data structures to disk via the Arrow engine to reduce memory footprint.
         Enable when working with large feature spaces or limited RAM. Trade-off: minor I/O 
@@ -1018,6 +1031,7 @@ class Parameters:
 
     save: bool | int = PRM.OUTPUT.save.value
     logging: int = PRM.OUTPUT.logging.value
+    hashing: bool | int = PRM.OUTPUT.hashing.value
     offload: bool | int = PRM.OUTPUT.offload.value
     verbose: int = PRM.OUTPUT.verbose.value
 
@@ -1069,18 +1083,24 @@ class Parameters:
     def __post_init__(self):
         Setup.safe_setup(self)
 
+        self._setup_sig = ObjectHasher.get(self)
+        self._project_sig = LogSignature.get(self.project)
+
         self._project_structures = ProjectStructure(self.project, create=self.save)
 
         self.time_var = AIG.time_var.value
-        flow_vars = self.flow_vars or []
-        flow_vars = [self.time_var, self.target] + flow_vars
+        flow_vars = [self.time_var, self.target] + (self.flow_vars or [])
         self.flow_vars = list(dict.fromkeys(flow_vars))
-        self._signature = LogSignature.get(self.project)
 
     @property
     def project_signature(self) -> str:
-        """AIG Flow Params - Project's Registry Signature."""
-        return self._signature
+        """AIG Flow Params - Project's Unique Registry Signature."""
+        return self._project_sig
+
+    @property
+    def setup_signature(self) -> str:
+        """AIG Flow Params - Project's Setup Hash Signature."""
+        return self._setup_sig
 
     @property
     def project_paths(self):
@@ -1137,6 +1157,7 @@ class Setup(Parameters):
             return
         Logger.setup(file=self.project_paths.log, stream=False, owner=Logger.PACKAGE)
         Logger(self).info("Project Signature: " + self.project_signature)
+        Logger(self).info("Setup Signature: " + self.setup_signature)
         Logger(self).info("Parametrization: " + repr(self))
 
     # ─────────────────────────────────────────────────────────────────────────────────────────────

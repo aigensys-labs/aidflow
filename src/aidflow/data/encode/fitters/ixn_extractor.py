@@ -45,7 +45,7 @@ Per interaction:
 - Performance metrics (Gini, IV, population share, target rate).
 """
 
-from ....deps.struct import dataclass
+from ....deps.structure import dataclass
 from ....deps.data import pDF, pSe
 
 from ....core.base import (

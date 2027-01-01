@@ -17,19 +17,21 @@ from types import (
     MappingProxyType,
 )
 
+from collections.abc import Mapping, Callable, Iterable, Iterator, Set
+
 from typing import (
     Type,
     Protocol,
     Any,
     Literal,
+    Final,
+    Annotated,
+    ForwardRef,
     Optional,
     ClassVar,
-    Iterator,
-    Iterable,
     Union,
     Generic,
     TypeVar,
-    Callable,
     TYPE_CHECKING,
     cast,
     get_args,

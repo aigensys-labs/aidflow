@@ -8,7 +8,7 @@ to any execution environment—from highly interactive Jupyter Notebooks to
 silent headless production servers.
 """
 
-from ..deps.struct import IntEnum, unique
+from ..deps.structure import IntEnum, unique
 
 
 @unique

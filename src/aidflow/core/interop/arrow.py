@@ -35,7 +35,6 @@ from ...deps.data import (
 from ...deps.types import Any, Literal, Callable, FuncType
 from ...utils.builtins import List
 from ..factory import Dataclass
-from ..standard import TypeDef
 
 
 class Arrow:

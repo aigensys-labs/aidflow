@@ -26,7 +26,7 @@ dashboarding, and parallel execution.
 """
 
 from ...deps.common import wraps
-from ...deps.struct import Enum
+from ...deps.structure import Enum
 from ...deps.data import pDF
 from ...deps.types import Union, Generic, TypeVar, Callable, Optional, Type, FuncType
 
@@ -40,14 +40,17 @@ from ..registry import (
     ModelRegistry,
     FitRegister,
     FitConfig,
-    FitRegOpt,
+    FitOptionsBase,
     DashRegister,
     DashRegistry,
     RegGet,
+    InputsHash,
+    ModelInputHashLineage,
 )
 from ..factory import (
-    Dataclass,
     DictClass,
+    DotDict,
+    Dataclass,
     DictDataclass,
     ValidationDataclass,
     MappingDataclass,
@@ -82,6 +85,7 @@ class SIGN(DictClass):
     """Persistance signature model - fitter."""
 
     MS = "model_signature"
+    LS = "model_inputs_lineage"
 
 
 @Dataclass.base
@@ -265,7 +269,7 @@ class FitParams(FitParamsBase):
     ...
 
 
-class FitOptions(FitRegOpt):
+class FitOptions(FitOptionsBase):
     """Module Fit Options - Each Model is Auto Registered to the main REGISTRY."""
 
     # @FREG.register(MyModel)
@@ -781,8 +785,26 @@ class ProcessorBase(Generic[TransformerT, TransformerC, TransformerR]):
         Validator.processor_base(self.ModelTransformer)
         self.desc = stop_desc
 
+    @property
+    def MODEL(self) -> str:
+        return self.fx.fitter.MODEL
+
+    @property
+    def setup(self) -> Parameters:
+        return self.fx.fitter.setup
+
     def _set_signature(self):
-        setattr(self, SIGN.MS, LogSignature.get(self.fx.fitter.MODEL))
+        setattr(self, SIGN.MS, LogSignature.get(self.MODEL))
+
+    def _set_inputs_lineage(self, inputs: ModelInput) -> None:
+        """
+        Holds true only for worker-model default execution path.
+        If user imports model directly and runs fit, lineage is skipped
+        """
+        if not self.setup.hashing:
+            return
+        lineage = ModelInputHashLineage(self, inputs)
+        setattr(self, SIGN.LS, lineage.create())
 
     @staticmethod
     def _verify(verify: bool | None) -> bool:
@@ -806,6 +828,7 @@ class ProcessorBase(Generic[TransformerT, TransformerC, TransformerR]):
             self._fx = self.ModelTransformer(fx_choice, *params, verbose=inputs.verbose)
             self._fx.fit(inputs, *args, **kwargs)
             self._set_signature()
+            self._set_inputs_lineage(inputs)
             return self
 
     def update(self, data: pDF, /, *args, **kwargs):
@@ -1154,6 +1177,13 @@ class ModelBase(IOBase):
     cols: TransformerC = None
     stats: FitStatsT = None
 
+    def __aig_signature__(self):
+        io = getattr(self, FIT.SPEC, None)
+        inputs = getattr(io, "inputs", None)
+        if inputs is not None:
+            return inputs
+        return self.stats
+
     def __str__(self):
         return f"Model: {self.MODEL} ► {self.DESC}"
 
@@ -1330,9 +1360,19 @@ class ModelBase(IOBase):
         return ModelRegistry[self.MODEL]
 
     @property
-    def model_signature(self):
-        """Returns model signature under which model was trained."""
+    def model_signature(self) -> str:
+        """Returns model unique signature under which model was trained."""
         return getattr(self.processor, SIGN.MS, None)
+
+    @property
+    def inputs_hash(self) -> None | InputsHash:
+        """Returns model's data inputs fingerprint under which model was trained."""
+        return self._get_lineage(self.MODEL)
+
+    @property
+    def inputs_lineage(self) -> None | DotDict:
+        """Returns models' data inputs fingerprint lineage under which models were trained."""
+        return self._get_lineage()
 
     @property
     def is_fitted(self) -> bool:
@@ -1350,6 +1390,13 @@ class ModelBase(IOBase):
     def get_all_params(self) -> dict:
         """Returns all model parameters in one dict: params + config"""
         return dict(self.params[0]) | self.choice.config
+
+    def _get_lineage(self, model: str = None) -> None | DotDict | InputsHash:
+        """Returns models' data inputs fingerprint under which models were trained."""
+        lineage: ModelInputHashLineage = getattr(self.processor, SIGN.LS, None)
+        if not lineage:
+            return
+        return lineage.get_lineage(model)
 
 
 class ModelBaseDual(ModelBase):

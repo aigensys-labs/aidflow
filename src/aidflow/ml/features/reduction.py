@@ -9,7 +9,7 @@ available CPU cores and feature density.
 """
 
 from ...deps.common import os, random, batched
-from ...deps.struct import dataclass
+from ...deps.structure import dataclass
 from ...deps.data import np, pDF
 from ...deps.data_view import itables_show
 from ...deps.plots import go

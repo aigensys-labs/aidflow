@@ -11,11 +11,7 @@ ensure that the high-level Worker and Model layers operate on a stable,
 predictable foundation.
 """
 
-from ..deps.common import (
-    re,
-    uuid,
-    datetime,
-)
+from ..deps.common import re, uuid, datetime, timezone
 from ..deps.data import pd
 from ..deps.types import Any, Callable, Literal, MethodType, FuncType
 
@@ -247,21 +243,22 @@ class Misc:
         Args:
             style : The format to return.
                 - 'sec': Unix timestamp (float) (e.g. 1783351894.124526).
-                - 'iso': ISO 8601 format string (e.g. '2023-10-27T14:30:00.123456').
-                - 'human': Human-readable string (e.g. 'October 27, 2023, 2:30 PM').
+                - 'iso': ISO 8601 format string in UTC (e.g. '2023-10-27T14:30:00.123456Z').
+                - 'human': Human-readable string in local time (e.g. 'October 27, 2023, 2:30:00 PM').
+                Any other string is passed through to `strftime` (rendered in UTC).
 
         Returns:
             float if style is 'sec'.
-            str if style is 'iso' or 'human'.
+            str if style is 'iso', 'human', or a strftime pattern.
         """
-        now = datetime.now()
+        now = datetime.now(timezone.utc)
 
         if style == "sec":
             return now.timestamp()
         if style == "iso":
-            return now.isoformat()
+            return now.isoformat().replace("+00:00", "Z")
         if style == "human":
-            return now.strftime("%B %d, %Y, %I:%M:%S %p")
+            return now.astimezone().strftime("%B %d, %Y, %I:%M:%S %p")
         return now.strftime(style)
 
     @staticmethod

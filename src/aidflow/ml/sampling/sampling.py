@@ -9,8 +9,8 @@ reproducibility of training and validation sets across different execution envir
 """
 
 from ...deps.common import wraps
+from ...deps.structure import dataclass
 from ...deps.data import np, pSe, pDF
-from ...deps.struct import dataclass
 from ...deps.types import Union, Literal, Iterable, NDArray, ArrayLike, GeneratorType
 from ...core.accessor import Rgb, Format
 from ...core.standard import Scalar

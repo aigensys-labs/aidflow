@@ -375,7 +375,7 @@ class DataGetter:
             ar = [1.0, -phi]
             ma = [1.0, theta]
             arma = ArmaProcess(ar, ma)
-            stationary = arma.generate_sample(nsample=n)
+            stationary = arma.generate_sample(nsample=n, distrvs=rng.standard_normal)
 
             d[f"ns_{i}"] = np.cumsum(stationary)  # ARIMA d=1
 

@@ -54,7 +54,7 @@ from ...display.spinner import (
 )
 from ..factory import DictClass, Dataclass
 from ..config import THEME
-from .parallel import Parallel, ParallelRay, ParallelMulti
+from .parallel import Parallel, ParallelRay, ParallelMulti, ParallelOff
 
 if (3, 12) > (sys.version_info.major, sys.version_info.minor):
     raise RuntimeError(
@@ -110,7 +110,7 @@ class Config:
         Color formatting engine (HTML-safe or ANSI escape codes).
     formatter : FormatHTML | FormatANSI
         Text/table formatting engine.
-    parallel : ParallelRay | ParallelMulti
+    parallel : ParallelRay | ParallelMulti | ParallelOff
         Active parallel execution backend.
     """
 
@@ -122,7 +122,7 @@ class Config:
     rgb: RgbHTML | RgbANSI
     formatter: FormatHTML | FormatANSI
     spinner: SpinnerHTML | SpinnerANSI
-    parallel: ParallelRay | ParallelMulti
+    parallel: ParallelRay | ParallelMulti | ParallelOff
 
     def get_css_id(
         self, name: Literal["panel", "tuning", "button", "step", "line"]

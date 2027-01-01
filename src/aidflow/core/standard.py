@@ -25,8 +25,8 @@ Key operational roles:
 """
 
 from ..deps.data import np
-from ..deps.struct import dataclass
 from ..deps.types import Any, Iterable
+from ..deps.structure import dataclass
 from .factory import Dataclass, DictClass
 
 

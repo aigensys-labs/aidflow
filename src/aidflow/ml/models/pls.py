@@ -11,7 +11,7 @@ and enhancing model stability through multivariate covariance optimization.
 
 from ...deps.data import np, pDF, pSe
 from ...deps.ml.glm import PLSRegression
-from ...deps.struct import dataclass
+from ...deps.structure import dataclass
 from ...deps.display import display
 from ...deps.types import Literal, Callable, NDArray, ArrayLike
 from ...core.factory import DictClass

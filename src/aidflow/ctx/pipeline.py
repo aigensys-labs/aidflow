@@ -26,8 +26,8 @@ Key architectural roles provided by this module:
    from initial data loading to final champion agent selection.
 """
 
-from ..core.parameters import Parameters, AIGFLOW
-from ..core.registry import ModelRegistry, AIGMODELS
+from ..core.parameters import Parameters, AIGFLOW, AIGMODELS
+from ..core.registry import ModelRegistry
 from ..core.datanode import DataSets
 from ..core.io import ModelIO, ReportIO, FeatureIO, DataIO
 from ..predictor import Predictor

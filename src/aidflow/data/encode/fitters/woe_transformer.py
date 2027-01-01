@@ -63,7 +63,7 @@ Features that fail the Gini threshold after WOE transformation are
 dropped.
 """
 
-from ....deps.struct import dataclass, asdict
+from ....deps.structure import dataclass, asdict
 from ....deps.data import np, pd, pDF, pSe
 
 from ....core.base import (

@@ -22,5 +22,3 @@ from dataclasses import (
 from enum import Enum, IntEnum, unique
 
 from collections import namedtuple
-
-from collections.abc import Mapping
