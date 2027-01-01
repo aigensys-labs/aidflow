@@ -176,6 +176,9 @@ at instantiation: `worker(param1=1, param2=2)`.
 **`logging`** : *`bool | int = 1`*
 <div style={{"paddingLeft": "1.25rem", "marginTop": "0.25rem", "marginBottom": "1rem"}}>Set to 1 (True) to persist logging during training to the project output folder "run.log"; independent of verbosity level and save state.</div>
 
+**`hashing`** : *`bool | int = 1`*
+<div style={{"paddingLeft": "1.25rem", "marginTop": "0.25rem", "marginBottom": "1rem"}}>Set to 1 (True) to persist lineage hashing of models inputs in each model signature. Note that producing hash signature for large input data (mil. of obs) might take seconds instead of expected ms.</div>
+
 **`offload`** : *`bool | int = 0`*
 <div style={{"paddingLeft": "1.25rem", "marginTop": "0.25rem", "marginBottom": "1rem"}}>Offloads relay-data structures to disk via the Arrow engine to reduce memory footprint. Enable when working with large feature spaces or limited RAM. Trade-off: minor I/O overhead on access in exchange for significantly lower peak memory usage.</div>
 
